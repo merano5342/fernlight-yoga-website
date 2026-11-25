@@ -103,9 +103,12 @@ Vercel 專案 →「Settings」→「Environment Variables」，新增同樣四�
 
 ---
 
-## 七、放上真實照片
+## 七、照片與地圖
 
-把照片放進 `public/images/`，檔名分別為：
-`studio-room.jpg`、`class-in-session.jpg`、`props-shelf.jpg`、`yin-setup.jpg`，
-再到 `lib/data/content.ts` 的 `photos` 把對應那一行的註解打開即可。
-老師照片則填在 `teachers` 工作表的 `photo` 欄（填完整網址，或 `/images/xxx.jpg`）。
+**照片**：放在 `public/images/`（`studio-room.jpg`、`class-in-session.jpg`、`props-shelf.jpg`、`yin-setup.jpg`）。
+要換照片時，用同樣檔名覆蓋即可；路徑設定在 `lib/data/content.ts` 的 `photos`。
+老師照片填在 `teachers` 工作表的 `photo` 欄（完整網址，或 `/images/xxx.jpg`）。
+
+**地圖**：聯絡區直接嵌入 Google 地圖，不需要 API 金鑰。
+- `studio` 的 `map_embed_url` 留空：網站會用地址自動產生地圖。
+- 想指定精準的店家標記：在 Google 地圖搜尋店家 →「分享」→「嵌入地圖」→ 複製 `src="…"` 引號裡的網址，貼到 `map_embed_url`。
