@@ -106,3 +106,10 @@
 @media (prefers-reduced-motion:reduce){
 
 }
+.bookpage{min-height:100vh;background:linear-gradient(180deg,oklch(0.99 0.008 88) 0%,oklch(0.972 0.02 100) 100%);color:var(--ink);font-family:var(--sans)}
+.bookpage .notice{margin:0 0 24px;padding:14px 16px;background:linear-gradient(90deg,oklch(0.95 0.03 60),oklch(0.97 0.02 80));font:400 14px/22px var(--sans);color:var(--brick-text)}
+.bookpage .filter{margin:-4px 0 14px;font:400 13px/20px var(--sans);color:var(--ink-soft)}
+.bookpage .filter .lnk{font-size:13px}
+.bookpage .err{margin:14px 0 0;font:500 14px/22px var(--sans);color:var(--brick-text)}
+.bookpage .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.bookpage .fld label{display:block}

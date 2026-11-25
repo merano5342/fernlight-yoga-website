@@ -1,0 +1,142 @@
+import { describe, expect, test, vi } from "vitest";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { BookingApp, type BookingAppProps } from "@/components/book/BookingApp";
+import { expandSessions } from "@/lib/schedule/expand";
+import { sampleData } from "@/lib/data/sample";
+
+// Wed 2026-11-25 at 12:30 in Denver
+const now = new Date("2026-11-25T19:30:00Z");
+const today = "2026-11-25";
+const sessions = expandSessions(sampleData, today, 14, now);
+const spots = Object.fromEntries(sessions.map((s) => [s.id, 12]));
+
+function setup(over: Partial<BookingAppProps> = {}) {
+  const onBook = vi.fn(async () => ({ ok: true as const, session: { id: "", date: "", time: "", className: "", teacher: "" } }));
+  const props: BookingAppProps = { sessions, spots, today, initial: {}, onBook, ...over };
+  render(<BookingApp {...props} />);
+  return { onBook };
+}
+
+const dayButtons = () => within(screen.getByRole("group", { name: "Choose a day" })).getAllByRole("button");
+const rows = () => within(screen.getByTestId("class-list")).getAllByRole("button");
+
+describe("BookingApp without parameters", () => {
+  test("shows 7 days starting today with This week selected", () => {
+    setup();
+    expect(dayButtons()).toHaveLength(7);
+    expect(dayButtons()[0]).toHaveAttribute("aria-pressed", "true");
+    expect(dayButtons()[0]).toHaveTextContent("25");
+    expect(screen.getByRole("button", { name: "This week" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("Next week shows days 8–14", async () => {
+    setup();
+    await userEvent.click(screen.getByRole("button", { name: "Next week" }));
+    expect(dayButtons()[0]).toHaveTextContent("2");
+    expect(dayButtons()[0]).toHaveTextContent("Dec");
+  });
+
+  test("full classes are disabled and say Full", () => {
+    const id = sessions.find((s) => s.date === today && !s.started)!.id;
+    setup({ spots: { ...spots, [id]: 0 } });
+    const full = rows().find((r) => r.textContent?.includes("Full"))!;
+    expect(full).toBeDisabled();
+  });
+
+  test("started classes are disabled", () => {
+    setup();
+    // 06:30 and 12:00 have started at 12:30
+    expect(rows()[0]).toBeDisabled();
+    expect(rows()[1]).toBeDisabled();
+    expect(rows()[2]).toBeEnabled();
+  });
+
+  test("submit stays disabled until name and a valid email are filled", async () => {
+    const { onBook } = setup();
+    await userEvent.click(rows()[2]);
+    const submit = screen.getByRole("button", { name: /Reserve my spot/ });
+    expect(submit).toBeDisabled();
+    await userEvent.type(screen.getByLabelText("Name"), "Priya S.");
+    await userEvent.type(screen.getByLabelText("Email"), "priya@x");
+    await waitFor(() => expect(submit).toBeDisabled());
+    await userEvent.type(screen.getByLabelText("Email"), ".com");
+    await waitFor(() => expect(submit).toBeEnabled());
+    await userEvent.click(submit);
+    await screen.findByText("See you on the mat, Priya.");
+    expect(onBook).toHaveBeenCalledWith({ classId: "power-2026-11-25-1730", name: "Priya S.", email: "priya@x.com", company: "" });
+  });
+
+  test("shows the share link and copies it", async () => {
+    const writeText = vi.fn(async () => {});
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    setup();
+    await userEvent.click(rows()[2]);
+    const url = `${window.location.origin}/book?class=power-2026-11-25-1730`;
+    expect(screen.getByText(url)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /Copy link/ }));
+    expect(writeText).toHaveBeenCalledWith(url);
+  });
+
+  test("shows the server's reason when booking fails", async () => {
+    const onBook = vi.fn(async () => ({ ok: false as const, reason: "duplicate" as const }));
+    setup({ onBook });
+    await userEvent.click(rows()[2]);
+    await userEvent.type(screen.getByLabelText("Name"), "Priya");
+    await userEvent.type(screen.getByLabelText("Email"), "priya@x.com");
+    await userEvent.click(screen.getByRole("button", { name: /Reserve my spot/ }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("You're already booked for this class.");
+  });
+});
+
+describe("BookingApp deep links", () => {
+  test("a valid ?class shows only the class summary and the form", async () => {
+    setup({ initial: { classId: "yin-2026-11-26-1900" } });
+    expect(screen.getByText("You are booking")).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "Choose a day" })).toBeNull();
+    expect(screen.getByText("Maya Fern")).toBeInTheDocument();
+    expect(screen.getByLabelText("Name")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: /Choose a different class/ }));
+    expect(screen.getByRole("group", { name: "Choose a day" })).toBeInTheDocument();
+    expect(dayButtons()[1]).toHaveAttribute("aria-pressed", "true");
+    const selected = rows().find((r) => r.getAttribute("aria-pressed") === "true")!;
+    expect(selected).toHaveTextContent("Yin & Restore");
+  });
+
+  test("an unknown ?class shows the full menu with a notice", () => {
+    setup({ initial: { classId: "yin-2026-11-27-0500" } });
+    expect(screen.getByText("This class is no longer available. Please pick another time.")).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Choose a day" })).toBeInTheDocument();
+  });
+
+  test("a ?class that already started shows the notice", () => {
+    setup({ initial: { classId: "gentle-2026-11-25-1200" } });
+    expect(screen.getByText("This class is no longer available. Please pick another time.")).toBeInTheDocument();
+  });
+
+  test("?type filters the list to that class type", () => {
+    setup({ initial: { type: "yin" } });
+    for (const r of rows()) expect(r).toHaveTextContent("Yin & Restore");
+  });
+
+  test("?teacher filters the list to that teacher", () => {
+    setup({ initial: { teacher: "jonah" } });
+    for (const r of rows()) expect(r).toHaveTextContent("Jonah");
+  });
+
+  test("?day opens that date", () => {
+    setup({ initial: { day: "2026-11-28" } });
+    expect(dayButtons()[3]).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("?day in the second week opens Next week", () => {
+    setup({ initial: { day: "2026-12-03" } });
+    expect(screen.getByRole("button", { name: "Next week" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("?day outside the 14-day range is ignored", () => {
+    setup({ initial: { day: "2027-01-15" } });
+    expect(dayButtons()[0]).toHaveAttribute("aria-pressed", "true");
+  });
+});

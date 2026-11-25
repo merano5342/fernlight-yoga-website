@@ -56,3 +56,6 @@ export function expandSessions(data: SiteData, from: string, days: number, now: 
   }
   return out;
 }
+
+/** Bookable window: today plus 13 days (design doc §12.6). */
+export const BOOKING_DAYS = 14;
