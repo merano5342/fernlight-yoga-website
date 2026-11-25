@@ -10,9 +10,8 @@ describe("Pricing", () => {
     render(<Pricing plans={sampleData.plans} />);
     const cards = screen.getAllByTestId("plan");
     expect(cards).toHaveLength(4);
-    expect(cards[0]).toHaveClass("price", "hl");
-    expect(cards[1]).toHaveClass("price");
-    expect(cards[1]).not.toHaveClass("hl");
+    expect(cards[0]).toHaveAttribute("data-variant", "featured");
+    expect(cards[1]).toHaveAttribute("data-variant", "price");
   });
 
   test("every Choose link goes to /book", () => {

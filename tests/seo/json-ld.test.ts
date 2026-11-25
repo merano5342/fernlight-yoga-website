@@ -3,7 +3,7 @@ import { buildStudioJsonLd } from "@/lib/seo/json-ld";
 import { sampleData } from "@/lib/data/sample";
 
 describe("buildStudioJsonLd", () => {
-  const ld = buildStudioJsonLd(sampleData.studio, sampleData.plans, "https://fernlight.example") as Record<string, any>;
+  const ld = buildStudioJsonLd(sampleData.studio, sampleData.plans, "https://fernlight.example") as Record<string, unknown>;
 
   test("describes a Denver exercise gym", () => {
     expect(ld["@context"]).toBe("https://schema.org");

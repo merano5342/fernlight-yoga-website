@@ -23,15 +23,16 @@ export default async function Home() {
   const today = denverToday(now);
   const sessions = expandSessions(data, today, 8, now); // one spare day for a stale cached page
   return (
-    <div className="home">
+    <div>
       <script
         type="application/ld+json"
         // JSON-LD for search engines; data comes from the sheet, escaped "<" keeps it inert
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildStudioJsonLd(data.studio, data.plans, SITE_URL)).replace(/</g, "\\u003c") }}
       />
-      <div className="stage">
+      {/* warm glow behind the top of the page, faded out with a mask */}
+      <div className="relative before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:z-0 before:h-[1300px] before:[background:radial-gradient(ellipse_at_80%_20%,oklch(88%_.05_80)_0%,transparent_55%),radial-gradient(ellipse_at_10%_90%,oklch(80%_.06_145)_0%,transparent_50%),var(--background)] before:[mask-image:linear-gradient(to_bottom,#000_55%,transparent_100%)] before:content-['']">
         <Header />
-        <main>
+        <main className="relative z-1">
           <Hero studio={data.studio} />
           <About capacity={data.studio.capacity} classesPerWeek={data.slots.length} intro={intro} />
           <StudioRows capacity={data.studio.capacity} />

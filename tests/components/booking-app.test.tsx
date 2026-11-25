@@ -81,7 +81,8 @@ describe("BookingApp without parameters", () => {
     expect(screen.getByRole("heading", { name: /1\s*Choose a day/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /2\s*Choose a class/ })).toBeInTheDocument();
     expect(screen.getByText("Tap a class to reserve your spot.")).toBeInTheDocument();
-    expect(screen.getByText((_, el) => el?.className === "eyebrow" && /3\s*Your details/.test(el.textContent ?? ""))).toBeInTheDocument();
+    const panel = document.getElementById("booking-panel")!;
+    expect(within(panel).getByText((_, el) => el?.tagName === "SPAN" && /^3\s*Your details$/.test(el.textContent ?? ""))).toBeInTheDocument();
   });
 
   test("full classes are disabled and say Full", () => {
@@ -121,15 +122,16 @@ describe("BookingApp without parameters", () => {
     expect(onBook).toHaveBeenCalledWith({ classId: "power-2026-11-25-1730", name: "Priya S.", email: "priya@x.com", company: "" });
   });
 
-  test("shows the share link and copies it", async () => {
+  test("copies the class link without printing the url", async () => {
     const writeText = vi.fn(async () => {});
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
     setup();
     await userEvent.click(rows()[2]);
     const url = `${window.location.origin}/book?class=power-2026-11-25-1730`;
-    expect(screen.getByText(url)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: /Copy link/ }));
+    expect(screen.queryByText(url)).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: /Copy link to this class/ }));
     expect(writeText).toHaveBeenCalledWith(url);
+    expect(screen.getByRole("button", { name: /Link copied/ })).toBeInTheDocument();
   });
 
   test("shows the server's reason when booking fails", async () => {

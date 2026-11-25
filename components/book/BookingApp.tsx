@@ -5,7 +5,11 @@ import { BookingPanel } from "./BookingPanel";
 import { ClassList } from "./ClassList";
 import { DayStrip } from "./DayStrip";
 import { LinkedClassSummary } from "./LinkedClassSummary";
+import { StepNumber, stepHeading } from "./step";
 import { WeekSwitch } from "./WeekSwitch";
+import { bookWrap } from "@/components/site/styles";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import type { BookingInput, BookResult } from "@/lib/booking/schema";
 import { addDays, BOOKING_DAYS, daysBetween, mondayOf } from "@/lib/schedule/expand";
 import { formatDateLong } from "@/lib/schedule/format";
@@ -78,37 +82,37 @@ export function BookingApp({ sessions, classTypes, teachers, spots, today, initi
   const filterLabel = `Showing ${typeName ? `${typeName} ` : ""}classes${teacherName ? ` with ${teacherName}` : ""}`;
 
   return (
-    <main className="wrap main">
+    <main className={cn(bookWrap, "grid grid-cols-[minmax(0,1fr)_330px] items-start gap-12 pb-[72px] max-tab:grid-cols-[minmax(0,1fr)] max-tab:gap-8")}>
       <div>
         {!expanded && selected ? (
           <LinkedClassSummary session={selected} onExpand={() => setExpanded(true)} />
         ) : (
           <div>
             {notice ? (
-              <p className="notice" role="status">
+              <p className="mt-0 mb-6 bg-[linear-gradient(90deg,oklch(0.95_0.03_60),oklch(0.97_0.02_80))] px-4 py-3.5 font-sans text-sm/[22px] text-brick-text" role="status">
                 {notice}
               </p>
             ) : null}
-            <h2 className="step eyebrow">
-              <b className="stepn">1</b> Choose a day
+            <h2 className={stepHeading}>
+              <StepNumber n={1} /> Choose a day
             </h2>
             <WeekSwitch week={week} count={weekCount} range={[weekDates[0], weekDates[6]]} onWeek={changeWeek} />
             <DayStrip dates={weekDates} bookable={bookableDates} selected={selectedDate} onPick={pickDay} />
-            <h2 className="step eyebrow" ref={classStep} key={`step-${selectedDate}`}>
-              <b className="stepn">2</b> Choose a class · {formatDateLong(selectedDate)}
+            <h2 className={cn(stepHeading, "animate-lift-a [animation-duration:.5s]")} ref={classStep} key={`step-${selectedDate}`}>
+              <StepNumber n={2} /> Choose a class · {formatDateLong(selectedDate)}
             </h2>
-            <p className="hint">Tap a class to reserve your spot.</p>
+            <p className="-mt-1.5 mb-3.5 font-sans text-sm/[22px] text-ink-soft">Tap a class to reserve your spot.</p>
             {spots === null ? (
-              <p className="filter" role="status">
+              <p className="-mt-1 mb-3.5 font-sans text-[13px]/5 text-ink-soft" role="status">
                 Live availability is unavailable right now — we&apos;ll confirm your spot when you book.
               </p>
             ) : null}
             {filtered ? (
-              <p className="filter">
+              <p className="-mt-1 mb-3.5 font-sans text-[13px]/5 text-ink-soft">
                 {filterLabel} ·{" "}
-                <button type="button" className="lnk" onClick={() => setFilters({ type: undefined, teacher: undefined })}>
+                <Button type="button" variant="link" size="link" className="text-[13px]/none" onClick={() => setFilters({ type: undefined, teacher: undefined })}>
                   Show all classes
-                </button>
+                </Button>
               </p>
             ) : null}
             <ClassList
@@ -123,6 +127,7 @@ export function BookingApp({ sessions, classTypes, teachers, spots, today, initi
         )}
       </div>
       <BookingPanel
+        key={selected?.id ?? "none"}
         session={selected}
         onBook={onBook}
         onFull={onFull}
