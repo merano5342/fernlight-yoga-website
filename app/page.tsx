@@ -1,14 +1,21 @@
 import { About } from "@/components/home/About";
 import { Hero } from "@/components/home/Hero";
+import { ClassCards } from "@/components/home/ClassCards";
+import { Schedule } from "@/components/home/Schedule";
 import { StudioRows } from "@/components/home/StudioRows";
+import { Teachers } from "@/components/home/Teachers";
 import { Header } from "@/components/site/Header";
 import { getSiteData } from "@/lib/data/get-site-data";
+import { denverToday, expandSessions } from "@/lib/schedule/expand";
 
 export const revalidate = 60;
 
 export default async function Home() {
   const data = await getSiteData();
   const intro = data.plans.find((p) => p.featured);
+  const now = new Date();
+  const today = denverToday(now);
+  const sessions = expandSessions(data, today, 7, now);
   return (
     <div className="home">
       <div className="stage">
@@ -17,6 +24,9 @@ export default async function Home() {
           <Hero studio={data.studio} />
           <About capacity={data.studio.capacity} classesPerWeek={data.slots.length} intro={intro} />
           <StudioRows capacity={data.studio.capacity} />
+          <Schedule sessions={sessions} today={today} classTypes={data.classTypes} />
+          <ClassCards classTypes={data.classTypes} />
+          <Teachers teachers={data.teachers} />
         </main>
       </div>
     </div>

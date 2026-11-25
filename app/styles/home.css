@@ -218,3 +218,9 @@
 }
 /* mobile menu toggle (not in the desktop artboard) */
 .home .menu-toggle{display:none;position:relative;width:42px;height:42px;place-items:center;border:0;background:var(--paper-sunk);color:var(--ink);cursor:pointer;border-radius:0}
+.home a.pr{display:block;color:inherit;text-decoration:none}
+.home a.pr:focus-visible{outline:2px solid var(--fern);outline-offset:3px}
+.home .tlink{display:inline-block;margin-top:14px}
+.home .go.done{color:var(--ink-soft);opacity:.7}
+.home .ms.done{opacity:.55}
+.home .blk img{object-fit:cover}
