@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./styles/home.css";
+@import "./styles/book.css";
+
+/* Design tokens — design rf/fernlight-handoff.md §2 */
+:root {
+  --paper: oklch(0.985 0.01 88);
+  --paper-raised: oklch(0.995 0.006 88);
+  --paper-sunk: oklch(0.962 0.016 86);
+  --sand: oklch(0.935 0.028 82);
+  --ink: oklch(0.27 0.03 150);
+  --ink-soft: oklch(0.46 0.03 140);
+  --fern: oklch(0.45 0.07 150);
+  --forest: oklch(0.30 0.045 150);
+  --forest-ink: oklch(0.95 0.02 85);
+  --wheat: oklch(0.80 0.05 85);
+  --clay: oklch(0.72 0.09 60);
+  --clay-ink: oklch(0.25 0.03 60);
+  --sage: oklch(0.60 0.06 140);
+  --brick-text: oklch(0.46 0.085 36);
+  --brick-fill-a: oklch(0.53 0.085 38);
+  --brick-fill-b: oklch(0.42 0.07 34);
+  --serif: var(--font-fraunces), "Noto Serif TC", Georgia, serif;
+  --sans: var(--font-dm-sans), "Noto Sans TC", system-ui, sans-serif;
+
+  /* shadcn/ui variables mapped onto the Fernlight palette; square corners, no borders */
+  --radius: 0;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-raised);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--fern);
+  --primary-foreground: var(--paper-raised);
+  --secondary: var(--paper-sunk);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-sunk);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--sand);
+  --accent-foreground: var(--ink);
+  --destructive: var(--brick-text);
+  --border: transparent;
+  --input: transparent;
+  --ring: var(--fern);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-fern: var(--fern);
+  --color-forest: var(--forest);
+  --color-forest-ink: var(--forest-ink);
+  --color-wheat: var(--wheat);
+  --color-clay: var(--clay);
+  --color-brick-text: var(--brick-text);
+  --color-brick-fill-a: var(--brick-fill-a);
+  --color-brick-fill-b: var(--brick-fill-b);
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+  --font-heading: var(--serif);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+  button,
+  summary {
+    font-family: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--fern);
+    outline-offset: 3px;
+  }
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
