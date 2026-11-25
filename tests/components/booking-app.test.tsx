@@ -31,19 +31,57 @@ const dayButtons = () => within(screen.getByRole("group", { name: "Choose a day"
 const rows = () => within(screen.getByTestId("class-list")).getAllByRole("button");
 
 describe("BookingApp without parameters", () => {
-  test("shows 7 days starting today with This week selected", () => {
+  test("weeks start on Monday; past days this week are disabled; today is selected", () => {
     setup();
-    expect(dayButtons()).toHaveLength(7);
-    expect(dayButtons()[0]).toHaveAttribute("aria-pressed", "true");
-    expect(dayButtons()[0]).toHaveTextContent("25");
-    expect(screen.getByRole("button", { name: "This week" })).toHaveAttribute("aria-pressed", "true");
+    const days = dayButtons();
+    expect(days).toHaveLength(7);
+    expect(days[0]).toHaveTextContent("Mon");
+    expect(days[0]).toHaveTextContent("23");
+    expect(days[0]).toBeDisabled();
+    expect(days[1]).toBeDisabled();
+    expect(days[2]).toHaveTextContent("25");
+    expect(days[2]).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("week-label")).toHaveTextContent("This week");
+    expect(screen.getByRole("button", { name: "Previous week" })).toBeDisabled();
   });
 
-  test("Next week shows days 8–14", async () => {
+  test("Next week can be pressed until all 14 bookable days have been shown", async () => {
+    setup();
+    const next = screen.getByRole("button", { name: "Next week" });
+    await userEvent.click(next);
+    expect(screen.getByTestId("week-label")).toHaveTextContent("Next week");
+    expect(dayButtons()[0]).toHaveTextContent("30");
+    expect(dayButtons().every((d) => !(d as HTMLButtonElement).disabled)).toBe(true);
+    await userEvent.click(next);
+    expect(screen.getByTestId("week-label")).toHaveTextContent("In 2 weeks");
+    // the 14-day window ends Tue Dec 8
+    expect(dayButtons()[0]).toHaveTextContent("7");
+    expect(dayButtons()[1]).toBeEnabled();
+    expect(dayButtons()[2]).toBeDisabled();
+    expect(next).toBeDisabled();
+    await userEvent.click(screen.getByRole("button", { name: "Previous week" }));
+    expect(screen.getByTestId("week-label")).toHaveTextContent("Next week");
+  });
+
+  test("switching weeks keeps the class list on a bookable day", async () => {
     setup();
     await userEvent.click(screen.getByRole("button", { name: "Next week" }));
-    expect(dayButtons()[0]).toHaveTextContent("2");
-    expect(dayButtons()[0]).toHaveTextContent("Dec");
+    await userEvent.click(dayButtons()[3]); // Thu Dec 3
+    expect(screen.getByText(/Thursday, December 3/)).toBeInTheDocument();
+  });
+
+  test("dates carry no class-count dots and classes carry no intensity dots", () => {
+    setup();
+    expect(document.querySelectorAll(".dots, .dot, .pips, .pip")).toHaveLength(0);
+    expect(rows()[2]).toHaveTextContent("60 min · Challenging");
+  });
+
+  test("numbered steps guide the visitor and the next step says what to do", () => {
+    setup();
+    expect(screen.getByRole("heading", { name: /1\s*Choose a day/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /2\s*Choose a class/ })).toBeInTheDocument();
+    expect(screen.getByText("Tap a class to reserve your spot.")).toBeInTheDocument();
+    expect(screen.getByText((_, el) => el?.className === "eyebrow" && /3\s*Your details/.test(el.textContent ?? ""))).toBeInTheDocument();
   });
 
   test("full classes are disabled and say Full", () => {
@@ -115,7 +153,7 @@ describe("BookingApp deep links", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /Choose a different class/ }));
     expect(screen.getByRole("group", { name: "Choose a day" })).toBeInTheDocument();
-    expect(dayButtons()[1]).toHaveAttribute("aria-pressed", "true");
+    expect(dayButtons()[3]).toHaveAttribute("aria-pressed", "true");
     const selected = rows().find((r) => r.getAttribute("aria-pressed") === "true")!;
     expect(selected).toHaveTextContent("Yin & Restore");
   });
@@ -156,16 +194,17 @@ describe("BookingApp deep links", () => {
 
   test("?day opens that date", () => {
     setup({ initial: { day: "2026-11-28" } });
-    expect(dayButtons()[3]).toHaveAttribute("aria-pressed", "true");
+    expect(dayButtons()[5]).toHaveAttribute("aria-pressed", "true");
   });
 
   test("?day in the second week opens Next week", () => {
     setup({ initial: { day: "2026-12-03" } });
-    expect(screen.getByRole("button", { name: "Next week" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("week-label")).toHaveTextContent("Next week");
+    expect(dayButtons()[3]).toHaveAttribute("aria-pressed", "true");
   });
 
   test("?day outside the 14-day range is ignored", () => {
     setup({ initial: { day: "2027-01-15" } });
-    expect(dayButtons()[0]).toHaveAttribute("aria-pressed", "true");
+    expect(dayButtons()[2]).toHaveAttribute("aria-pressed", "true");
   });
 });

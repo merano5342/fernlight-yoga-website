@@ -47,11 +47,6 @@ export function ClassList({
             </span>
             <span className="c3 meta">
               {s.type.minutes} min · {s.type.levelLabel}
-              <span className="pips" aria-hidden="true">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <i key={n} className={n <= s.type.level ? "pip on" : "pip"} />
-                ))}
-              </span>
             </span>
             <span className="c4 spots">{status}</span>
             <span className="tick" aria-hidden="true">

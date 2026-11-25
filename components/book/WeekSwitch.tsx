@@ -1,14 +1,30 @@
 import { dateParts, MON } from "@/lib/schedule/format";
 
-export function WeekSwitch({ week, range, onWeek }: { week: 0 | 1; range: [string, string]; onWeek: (w: 0 | 1) => void }) {
+const LABELS = ["This week", "Next week"];
+
+export function WeekSwitch({
+  week,
+  count,
+  range,
+  onWeek,
+}: {
+  week: number;
+  count: number;
+  range: [string, string];
+  onWeek: (w: number) => void;
+}) {
   const [a, b] = range.map(dateParts);
   return (
-    <div className="weeks" role="group" aria-label="Choose a week">
-      {(["This week", "Next week"] as const).map((label, i) => (
-        <button key={label} type="button" className="wk" aria-pressed={week === i} onClick={() => onWeek(i as 0 | 1)}>
-          <span>{label}</span>
-        </button>
-      ))}
+    <div className="weeks">
+      <button type="button" className="wk arrow" aria-label="Previous week" disabled={week === 0} onClick={() => onWeek(week - 1)}>
+        <span aria-hidden="true">←</span>
+      </button>
+      <span className="wlabel" data-testid="week-label" aria-live="polite">
+        {LABELS[week] ?? `In ${week} weeks`}
+      </span>
+      <button type="button" className="wk arrow" aria-label="Next week" disabled={week >= count - 1} onClick={() => onWeek(week + 1)}>
+        <span aria-hidden="true">→</span>
+      </button>
       <span className="range">
         {a.day} {MON[a.month]} – {b.day} {MON[b.month]}
       </span>

@@ -124,3 +124,16 @@
 .bookpage .main{grid-template-columns:minmax(0,1fr)}
 .bookpage .days{scrollbar-width:none}
 }
+/* step guidance (feat/booking-steps) */
+.bookpage .stepn{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;background:var(--fern);color:var(--paper-raised);font:500 11px/1 var(--sans);letter-spacing:0;vertical-align:middle}
+.bookpage .step{scroll-margin-top:16px;line-height:22px}
+.bookpage .step + .hint{margin:-6px 0 14px;font:400 14px/22px var(--sans);color:var(--ink-soft)}
+.bookpage h2.step:not(:first-of-type){animation:b-riseA .5s cubic-bezier(.2,.7,.2,1) both}
+.bookpage .panel{scroll-margin-top:16px}
+.bookpage .panel .eyebrow{display:flex;align-items:center}
+.bookpage .wk.arrow{padding:10px 14px;font-size:16px}
+.bookpage .wk.arrow:disabled{opacity:.3;cursor:default}
+.bookpage .wk.arrow:disabled::before{opacity:0}
+.bookpage .wlabel{min-width:92px;text-align:center;font:500 14px/1 var(--sans);color:var(--ink)}
+.bookpage .day:disabled{cursor:default;opacity:.38}
+.bookpage .day:disabled::before{opacity:0}
