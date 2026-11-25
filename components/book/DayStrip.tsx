@@ -23,12 +23,14 @@ export function DayStrip({
             type="button"
             className="day"
             aria-pressed={offset + i === selected}
-            aria-label={`${DOW_FULL[p.dow]} ${MON_FULL[p.month]} ${p.day}, ${counts[i]} classes`}
             onClick={() => onPick(offset + i)}
           >
             <span className="dw">{DOW[p.dow]}</span>
             <span className="dn">{p.day}</span>
             <span className="dm">{MON[p.month]}</span>
+            <span className="sr-only">
+              {`, ${DOW_FULL[p.dow]} ${MON_FULL[p.month]} ${p.day}, ${counts[i]} ${counts[i] === 1 ? "class" : "classes"}`}
+            </span>
             <span className="dots" aria-hidden="true">
               {Array.from({ length: counts[i] }, (_, k) => (
                 <i className="dot" key={k} />

@@ -1,37 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# fernlight-yoga-website
 
-## Getting Started
+Fernlight Yoga Studio 官網：一個虛擬的 before / after 作品集案例，展示和 Lovable 生成版相比，重新設計並開發的網站在易用性與美感上的差別。
 
-First, run the development server:
+- 設計稿：`design rf/`（Claude Design 產出的首頁與預約頁）
+- 設計文件：[docs/2026-11-25-fernlight-website-design.md](docs/2026-11-25-fernlight-website-design.md)
+- 實作計畫：[docs/superpowers/plans/2026-11-25-fernlight-website.md](docs/superpowers/plans/2026-11-25-fernlight-website.md)
+- Google Sheet 與部署設定：[docs/google-sheet-setup.md](docs/google-sheet-setup.md)
+
+## 技術
+
+Next.js 16（App Router）· TypeScript · Tailwind CSS 4 · shadcn/ui · React Hook Form + Zod · Google Sheets API · Vitest
+
+## 本機開發
+
+需要 Node 20 以上與 pnpm。
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm test       # 單元與元件測試
+pnpm build      # 正式版建置
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+沒有設定 Google Sheet 時，網站會使用設計稿的示意資料，預約存在記憶體中，可以完整試用整個流程。
+要接上真正的 Sheet，請依照 [docs/google-sheet-setup.md](docs/google-sheet-setup.md) 設定 `.env.local`。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`pnpm sheet:template` 會依照 `lib/data/sample.ts` 重新產生 `sheet-template/` 的 CSV 範本。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 專案結構
 
-## Learn More
+| 路徑 | 內容 |
+| --- | --- |
+| `app/` | 頁面（`/`、`/book`）、Server Action、`/api/spots`、SEO 檔案 |
+| `app/styles/` | 從設計稿搬來的樣式，分別限定在 `.home` 與 `.bookpage` 底下 |
+| `components/home/` | 首頁 10 個區塊 |
+| `components/book/` | 預約頁元件 |
+| `lib/schedule/` | 課表型別、課程 ID、依 Denver 時區展開課表 |
+| `lib/sheets/` | 讀寫 Google Sheet、解析工作表 |
+| `lib/booking/` | 預約檢查（名額、重複、同時搶位）與儲存 |
+| `sheet-template/` | Google Sheet 範本 |
 
-To learn more about Next.js, take a look at the following resources:
+## 分支規則
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# fernlight-yoga-website
+初始專案設定在 `main`。之後每個新功能都開一個獨立分支（例如 `feat/confirmation-email`），完成後再合併。

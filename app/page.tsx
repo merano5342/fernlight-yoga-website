@@ -11,6 +11,8 @@ import { Teachers } from "@/components/home/Teachers";
 import { Header } from "@/components/site/Header";
 import { getSiteData } from "@/lib/data/get-site-data";
 import { denverToday, expandSessions } from "@/lib/schedule/expand";
+import { buildStudioJsonLd } from "@/lib/seo/json-ld";
+import { SITE_URL } from "@/lib/seo/site-url";
 
 export const revalidate = 60;
 
@@ -22,6 +24,11 @@ export default async function Home() {
   const sessions = expandSessions(data, today, 7, now);
   return (
     <div className="home">
+      <script
+        type="application/ld+json"
+        // JSON-LD for search engines; data comes from the sheet, escaped "<" keeps it inert
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildStudioJsonLd(data.studio, data.plans, SITE_URL)).replace(/</g, "\\u003c") }}
+      />
       <div className="stage">
         <Header />
         <main>

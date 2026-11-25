@@ -8,7 +8,7 @@ import { BOOKING_DAYS, denverToday, expandSessions } from "@/lib/schedule/expand
 
 export const metadata: Metadata = {
   title: "Book a class · Fernlight Yoga Studio",
-  description: "Pick a day, then a class. Twelve spots in every room — leave your name and email and we will hold your mat.",
+  description: "Pick a day, then a class at Fernlight Yoga Studio in Denver. Small groups — leave your name and email and we will hold your mat.",
   alternates: { canonical: "/book" },
 };
 
