@@ -72,6 +72,7 @@ Vercel 專案 →「Settings」→「Environment Variables」，新增同樣四�
 2.「Add New…」→「Project」→ 選擇 `fernlight-yoga-website` 這個 repo →「Import」。
 3. Framework 會自動偵測為 Next.js，不用改設定。
 4. 展開「Environment Variables」，填入第四步的四個變數 →「Deploy」。
+   **正式網站沒有設定這些變數時，預約功能會直接回覆錯誤**，不會假裝預約成功，避免學員以為訂到了、店家卻收不到。
 5. 之後每次推送到 `main`，Vercel 都會自動重新部署；推送到其他分支會產生預覽網址。
 
 ---
@@ -95,7 +96,7 @@ Vercel 專案 →「Settings」→「Environment Variables」，新增同樣四�
 ### 注意事項
 
 - 填錯格式的列（例如時間寫成「早上六點」）會被網站略過，不會讓整個網站壞掉。
-- `bookings` 工作表請不要調整欄位順序，也不要在中間插入空白列。
+- `bookings` 工作表請不要調整欄位順序、不要排序，也不要在中間插入或刪除列（要整理時可以用「篩選」檢視，不會改變列的順序）。
 - 如果網站一段時間沒更新，請確認 Sheet 仍有共用給服務帳戶。
 
 ---

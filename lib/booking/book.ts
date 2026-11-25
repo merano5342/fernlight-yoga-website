@@ -22,7 +22,8 @@ export interface BookingStore {
 }
 
 const normEmail = (e: string) => e.trim().toLowerCase();
-const byTime = (a: BookingRecord, b: BookingRecord) => a.timestamp.localeCompare(b.timestamp) || a.row - b.row;
+/** Rows are appended atomically, so row number is the true order of writes. */
+const byRow = (a: BookingRecord, b: BookingRecord) => a.row - b.row;
 
 export async function bookClass(
   input: unknown,
@@ -63,9 +64,9 @@ export async function bookClass(
       name,
     });
 
-    // Re-count: if a simultaneous booking took the last spot first, ours becomes waitlist.
-    const after = (await store.list(classId)).filter((r) => r.status === "booked").sort(byTime);
-    const mine = after.findIndex((r) => normEmail(r.email) === email && r.timestamp === timestamp);
+    // Re-count: if a simultaneous booking was written before ours and took the last spot, ours becomes waitlist.
+    const after = (await store.list(classId)).filter((r) => r.status === "booked").sort(byRow);
+    const mine = after.findLastIndex((r) => normEmail(r.email) === email && r.timestamp === timestamp);
     if (mine >= capacity) {
       await store.setStatus(after[mine].row, "waitlist");
       return { ok: false, reason: "full" };

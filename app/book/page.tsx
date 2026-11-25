@@ -51,6 +51,8 @@ export default async function BookPage({ searchParams }: PageProps<"/book">) {
       </section>
       <BookingClient
         sessions={sessions}
+        classTypes={data.classTypes}
+        teachers={data.teachers}
         spots={spots}
         today={today}
         initial={{ classId: one(params.class), type: one(params.type), teacher: one(params.teacher), day: one(params.day) }}

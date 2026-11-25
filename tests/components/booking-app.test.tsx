@@ -13,7 +13,16 @@ const spots = Object.fromEntries(sessions.map((s) => [s.id, 12]));
 
 function setup(over: Partial<BookingAppProps> = {}) {
   const onBook = vi.fn(async () => ({ ok: true as const, session: { id: "", date: "", time: "", className: "", teacher: "" } }));
-  const props: BookingAppProps = { sessions, spots, today, initial: {}, onBook, ...over };
+  const props: BookingAppProps = {
+    sessions,
+    spots,
+    today,
+    initial: {},
+    onBook,
+    classTypes: { ...sampleData.classTypes, aerial: { id: "aerial", name: "Aerial Flow", minutes: 60, level: 3, levelLabel: "Moderate", blurb: "" } },
+    teachers: { ...sampleData.teachers, sara: { id: "sara", name: "Sara Lake", role: "", bio: "", initial: "S", tone: "sage" } },
+    ...over,
+  };
   render(<BookingApp {...props} />);
   return { onBook };
 }
@@ -123,6 +132,19 @@ describe("BookingApp deep links", () => {
   test("?teacher filters the list to that teacher", () => {
     setup({ initial: { teacher: "jonah" } });
     for (const r of rows()) expect(r).toHaveTextContent("Jonah");
+  });
+
+  test("a ?type with nothing scheduled still names the class and offers Show all", async () => {
+    setup({ initial: { type: "aerial" } });
+    expect(screen.getByText(/Showing Aerial Flow classes/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Show all classes" }));
+    expect(rows().length).toBeGreaterThan(0);
+  });
+
+  test("a ?teacher with nothing scheduled names the teacher, never 'undefined'", () => {
+    setup({ initial: { teacher: "sara" } });
+    expect(screen.getByText(/Showing classes with Sara/)).toBeInTheDocument();
+    expect(screen.queryByText(/undefined/)).toBeNull();
   });
 
   test("?day opens that date", () => {

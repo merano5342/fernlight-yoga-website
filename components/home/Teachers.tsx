@@ -12,7 +12,8 @@ export function Teachers({ teachers }: { teachers: Record<string, Teacher> }) {
           <div className="tc" key={t.id}>
             <div className={`blk b-${t.tone}`} aria-hidden={t.photo ? undefined : true}>
               {t.photo ? (
-                <Image src={t.photo} alt={t.name} fill sizes="(max-width: 900px) 100vw, 340px" style={{ objectFit: "cover" }} />
+                // unoptimized: photo URLs come from the sheet and may be on any host
+                <Image src={t.photo} alt={t.name} fill unoptimized sizes="(max-width: 900px) 100vw, 340px" style={{ objectFit: "cover" }} />
               ) : (
                 <b>{t.initial}</b>
               )}

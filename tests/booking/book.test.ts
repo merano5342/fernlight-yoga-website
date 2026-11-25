@@ -97,6 +97,17 @@ describe("bookClass", () => {
     expect((await store.list(classId)).filter((x) => x.status === "booked")).toHaveLength(12);
   });
 
+  test("race decided by write order, not request time: a rival that wrote first keeps the spot", async () => {
+    const store = new MemoryStore(booked(11));
+    // rival started later (later timestamp) but its row landed before ours
+    store.beforeAppend = () => store.seed({ classId, email: "racer@x.com", status: "booked", timestamp: "2026-11-25T19:30:05.000Z" });
+    const r = await bookClass(input, { store, data: sampleData, now });
+    expect(r).toEqual({ ok: false, reason: "full" });
+    const rows = await store.list(classId);
+    expect(rows.find((x) => x.email === "priya@x.com")!.status).toBe("waitlist");
+    expect(rows.find((x) => x.email === "racer@x.com")!.status).toBe("booked");
+  });
+
   test("store failure is error", async () => {
     const store = new MemoryStore();
     store.list = async () => {

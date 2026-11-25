@@ -9,12 +9,14 @@ import { WeekSwitch } from "./WeekSwitch";
 import type { BookingInput, BookResult } from "@/lib/booking/schema";
 import { addDays, BOOKING_DAYS } from "@/lib/schedule/expand";
 import { formatDateLong } from "@/lib/schedule/format";
-import type { Session } from "@/lib/schedule/types";
+import type { ClassType, Session, Teacher } from "@/lib/schedule/types";
 
 
 
 export type BookingAppProps = {
   sessions: Session[];
+  classTypes: Record<string, ClassType>;
+  teachers: Record<string, Teacher>;
   spots: Record<string, number>;
   today: string;
   initial: { classId?: string; type?: string; teacher?: string; day?: string };
@@ -22,7 +24,7 @@ export type BookingAppProps = {
   onFull?: () => void;
 };
 
-export function BookingApp({ sessions, spots, today, initial, onBook, onFull }: BookingAppProps) {
+export function BookingApp({ sessions, classTypes, teachers, spots, today, initial, onBook, onFull }: BookingAppProps) {
   const dates = useMemo(() => Array.from({ length: BOOKING_DAYS }, (_, i) => addDays(today, i)), [today]);
   const bookable = (s: Session) => !s.started && (spots[s.id] ?? 0) > 0;
 
@@ -45,12 +47,10 @@ export function BookingApp({ sessions, spots, today, initial, onBook, onFull }: 
   const selected = sessions.find((s) => s.id === selectedId) ?? null;
   const week = day < 7 ? 0 : 1;
   const weekDates = dates.slice(week * 7, week * 7 + 7);
-  const filterLabel = [
-    filters.type ? sessions.find((s) => s.type.id === filters.type)?.type.name : null,
-    filters.teacher ? `with ${sessions.find((s) => s.teacher.id === filters.teacher)?.teacher.name.split(" ")[0]}` : null,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const typeName = filters.type ? (classTypes[filters.type]?.name ?? filters.type) : null;
+  const teacherName = filters.teacher ? (teachers[filters.teacher]?.name.split(" ")[0] ?? filters.teacher) : null;
+  const filtered = Boolean(filters.type || filters.teacher);
+  const filterLabel = `Showing ${typeName ? `${typeName} ` : ""}classes${teacherName ? ` with ${teacherName}` : ""}`;
 
   return (
     <main className="wrap main">
@@ -78,9 +78,9 @@ export function BookingApp({ sessions, spots, today, initial, onBook, onFull }: 
               onPick={setDay}
             />
             <h2 className="step eyebrow">Choose a class · {formatDateLong(dates[day])}</h2>
-            {filterLabel ? (
+            {filtered ? (
               <p className="filter">
-                Showing {filterLabel} classes ·{" "}
+                {filterLabel} ·{" "}
                 <button type="button" className="lnk" onClick={() => setFilters({ type: undefined, teacher: undefined })}>
                   Show all classes
                 </button>
