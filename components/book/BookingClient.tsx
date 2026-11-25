@@ -13,6 +13,7 @@ export function BookingClient(props: Omit<BookingAppProps, "onBook" | "onFull">)
     try {
       const res = await fetch("/api/spots", { cache: "no-store" });
       if (res.ok) setSpots(await res.json());
+      else setSpots(null);
     } catch {
       // keep the last known counts
     }

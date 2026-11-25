@@ -23,7 +23,11 @@ export default async function BookPage({ searchParams }: PageProps<"/book">) {
   const spots = await getSpots(
     sessions.map((x) => x.id),
     data.studio.capacity,
-  ).catch(() => Object.fromEntries(sessions.map((x) => [x.id, data.studio.capacity])));
+  ).catch((err) => {
+    // Never invent counts: the page shows a notice and the server still checks capacity on submit.
+    console.error("[book] could not read spots", err);
+    return null;
+  });
   const s = data.studio;
   return (
     <div className="bookpage">

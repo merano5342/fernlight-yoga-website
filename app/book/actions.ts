@@ -1,9 +1,10 @@
 "use server";
 
+import { revalidateTag } from "next/cache";
 import { headers } from "next/headers";
 import { bookClass, createRateLimiter } from "@/lib/booking/book";
 import type { BookResult } from "@/lib/booking/schema";
-import { getBookingStore } from "@/lib/booking/store";
+import { BOOKINGS_TAG, getBookingStore } from "@/lib/booking/store";
 import { getSiteData } from "@/lib/data/get-site-data";
 
 const allow = createRateLimiter(5, 60_000);
@@ -14,7 +15,10 @@ export async function submitBooking(input: unknown): Promise<BookResult> {
   if (!allow(ip)) return { ok: false, reason: "rate_limited" };
   try {
     const data = await getSiteData();
-    return await bookClass(input, { store: getBookingStore(), data, now: new Date() });
+    const result = await bookClass(input, { store: getBookingStore(), data, now: new Date() });
+    // Any booking may have changed the sheet: drop the 10-second spot-count cache.
+    revalidateTag(BOOKINGS_TAG, { expire: 0 });
+    return result;
   } catch (err) {
     console.error("[booking] failed", err);
     return { ok: false, reason: "error" };

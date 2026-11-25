@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { addDays } from "@/lib/schedule/expand";
+import { addDays, denverToday } from "@/lib/schedule/expand";
 import { DOW, DOW_FULL, dateParts, formatTime } from "@/lib/schedule/format";
 import type { ClassType, Session } from "@/lib/schedule/types";
 
@@ -31,8 +31,14 @@ export function Schedule({
 }) {
   const [view, setView] = useState<"day" | "week">("day");
   const [day, setDay] = useState(0);
-  const dates = Array.from({ length: 7 }, (_, i) => addDays(today, i));
-  const onDate = (d: string) => sessions.filter((s) => s.date === d);
+  // The page is cached for up to a minute (and served stale after idle), so after mount
+  // re-derive "today" and "started" from the visitor's clock, always in Denver time.
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), []);
+  const liveToday = now && denverToday(now) > today ? denverToday(now) : today;
+  const dates = Array.from({ length: 7 }, (_, i) => addDays(liveToday, i));
+  const isStarted = (s: Session) => (now ? new Date(s.startsAt).getTime() <= now.getTime() : s.started);
+  const onDate = (d: string) => sessions.filter((s) => s.date === d).map((s) => ({ ...s, started: isStarted(s) }));
   const daySessions = onDate(dates[day]);
 
   return (

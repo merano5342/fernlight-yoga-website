@@ -61,6 +61,13 @@ describe("BookingApp without parameters", () => {
     expect(rows()[2]).toBeEnabled();
   });
 
+  test("when live availability can't be read, classes stay bookable and a notice explains it", () => {
+    setup({ spots: null });
+    expect(screen.getByText(/Live availability is unavailable right now/)).toBeInTheDocument();
+    expect(rows()[2]).toBeEnabled();
+    expect(screen.queryByText(/spots left/)).toBeNull();
+  });
+
   test("submit stays disabled until name and a valid email are filled", async () => {
     const { onBook } = setup();
     await userEvent.click(rows()[2]);

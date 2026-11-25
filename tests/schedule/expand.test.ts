@@ -62,4 +62,12 @@ describe("expandSessions", () => {
     };
     expect(expandSessions(data, "2026-11-26", 1, early)).toHaveLength(4);
   });
+
+  test("near Denver midnight (already the next afternoon in Taipei) nothing tomorrow has started", () => {
+    // 2026-11-26 06:30 UTC = 11/25 23:30 in Denver = 11/26 14:30 in Taipei
+    const now = new Date("2026-11-26T06:30:00Z");
+    expect(denverToday(now)).toBe("2026-11-25");
+    const thu = expandSessions(sampleData, "2026-11-26", 1, now);
+    expect(thu.every((s) => !s.started)).toBe(true);
+  });
 });

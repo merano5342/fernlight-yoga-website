@@ -112,9 +112,13 @@ export function parseSiteData(tabs: Tabs): { data: SiteData; warnings: string[] 
   });
 
   const slots: Slot[] = [];
+  const seen = new Set<string>();
   each("schedule", slotRow, (s, row) => {
     if (!classTypes[s.type]) return warn("schedule", row, `unknown class type "${s.type}"`);
     if (!teachers[s.teacher]) return warn("schedule", row, `unknown teacher "${s.teacher}"`);
+    const key = `${s.day} ${s.time} ${s.type}`;
+    if (seen.has(key)) return warn("schedule", row, `duplicate of an earlier row (${key})`);
+    seen.add(key);
     slots.push(s);
   });
 

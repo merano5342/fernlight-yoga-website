@@ -1,5 +1,5 @@
-import { describe, expect, test } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Schedule, durationNote } from "@/components/home/Schedule";
 import { expandSessions } from "@/lib/schedule/expand";
@@ -10,6 +10,13 @@ const now = new Date("2026-11-25T19:30:00Z");
 const sessions = expandSessions(sampleData, "2026-11-25", 7, now);
 
 describe("home Schedule", () => {
+  // the component reads the visitor's clock after mount; pin it to `now`
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(now);
+  });
+  afterEach(() => vi.useRealTimers());
+
   test("defaults to day view on Denver's today", () => {
     render(<Schedule sessions={sessions} today="2026-11-25" classTypes={sampleData.classTypes} />);
     const tabs = screen.getAllByRole("tab");
@@ -46,5 +53,23 @@ describe("home Schedule", () => {
 
   test("duration note is derived from class types", () => {
     expect(durationNote(sampleData.classTypes)).toBe("All classes are 60 minutes except Yin & Restore (75 minutes).");
+  });
+
+  describe("stale cached page", () => {
+    afterEach(() => vi.useRealTimers());
+
+    test("moves Today forward when the visitor's clock is a day past the cached page", async () => {
+      // page rendered on 11/25; visitor arrives 11/26 at 12:30 Denver time
+      const eightDays = expandSessions(sampleData, "2026-11-25", 8, new Date("2026-11-25T08:00:00Z"));
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date("2026-11-26T19:30:00Z"));
+      render(<Schedule sessions={eightDays} today="2026-11-25" classTypes={sampleData.classTypes} />);
+      await waitFor(() => expect(screen.getAllByTestId("slot")[0]).toHaveTextContent("Gentle Flow"));
+      const cards = screen.getAllByTestId("slot");
+      // Thursday: 06:30 gentle (started), 12:00 vinyasa (started), 17:30 beginner, 19:00 yin
+      expect(cards[0]).toHaveTextContent("Gentle Flow");
+      expect(within(cards[0]).queryByRole("link")).toBeNull();
+      expect(within(cards[2]).getByRole("link")).toHaveAttribute("href", "/book?class=beginner-2026-11-26-1730");
+    });
   });
 });
