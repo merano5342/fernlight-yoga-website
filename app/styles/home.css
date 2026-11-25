@@ -1,5 +1,5 @@
 .home .stage{position:relative}
-.home .stage::before{content:"";position:absolute;left:0;right:0;top:0;height:1300px;z-index:0;pointer-events:none;background:linear-gradient(to bottom left,oklch(0.93 0.05 70) 0%,oklch(0.965 0.03 90) 40%,oklch(0.9 0.06 140) 100%);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+.home .stage::before{content:"";position:absolute;left:0;right:0;top:0;height:1300px;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 80% 20%,oklch(88% .05 80) 0%,transparent 55%),radial-gradient(ellipse at 10% 90%,oklch(80% .06 145) 0%,transparent 50%),var(--background);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
 .home .stage>*{position:relative;z-index:1}
 .home .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
 .home .eyebrow{font:500 11px/16px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
