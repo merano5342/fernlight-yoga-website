@@ -1,0 +1,5 @@
+name,price,per,features,featured,tag
+Intro Offer,$39,Two weeks unlimited,"New students only|Any class, any day|Free mat rental",TRUE,Best for new students
+Drop-in,$22,Single class,Valid for 30 days|Any class,FALSE,
+5-Class Pack,$95,$19 per class,Valid for 3 months|Shareable with a friend,FALSE,
+Monthly Unlimited,$119,Per month,Unlimited classes|10% off workshops|Cancel anytime,FALSE,

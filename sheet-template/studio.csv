@@ -1,0 +1,13 @@
+key,value
+name,Fernlight Yoga Studio
+tagline,"A warm neighborhood studio with small group classes, caring teachers, and room to grow at your own pace."
+street,1234 Example Avenue
+city,Denver
+region,CO
+postal_code,80202
+phone,(303) 555-0123
+email,hello@fernlight.example
+hours,Mon–Fri=6 AM–8 PM|Sat–Sun=7:30 AM–6 PM
+map_embed_url,
+map_link,https://maps.google.com/?q=1234+Example+Avenue+Denver+CO+80202
+capacity,12
