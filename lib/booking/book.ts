@@ -18,7 +18,8 @@ export type NewBooking = Omit<BookingRecord, "row"> & {
 export interface BookingStore {
   list(classId?: string): Promise<BookingRecord[]>;
   append(r: NewBooking): Promise<void>;
-  setStatus(row: number, status: BookingStatus): Promise<void>;
+  /** Changes the status of this booking. Implementations must find the row again if it moved. */
+  setStatus(record: BookingRecord, status: BookingStatus): Promise<void>;
 }
 
 const normEmail = (e: string) => e.trim().toLowerCase();
@@ -67,8 +68,14 @@ export async function bookClass(
     // Re-count: if a simultaneous booking was written before ours and took the last spot, ours becomes waitlist.
     const after = (await store.list(classId)).filter((r) => r.status === "booked").sort(byRow);
     const mine = after.findLastIndex((r) => normEmail(r.email) === email && r.timestamp === timestamp);
+    // Same email submitted twice at once (two tabs): the earlier row wins, ours is withdrawn.
+    const first = after.findIndex((r) => normEmail(r.email) === email);
+    if (mine >= 0 && first < mine) {
+      await store.setStatus(after[mine], "cancelled");
+      return { ok: false, reason: "duplicate" };
+    }
     if (mine >= capacity) {
-      await store.setStatus(after[mine].row, "waitlist");
+      await store.setStatus(after[mine], "waitlist");
       return { ok: false, reason: "full" };
     }
 
@@ -91,7 +98,9 @@ export function countSpots(records: BookingRecord[], capacity: number): Record<s
 /** Sliding-window limiter kept in memory (per server instance). Returns true when allowed. */
 export function createRateLimiter(limit: number, windowMs: number) {
   const hits = new Map<string, number[]>();
-  return (key: string, at: number = Date.now()): boolean => {
+  const allow = (key: string, at: number = Date.now()): boolean => {
+    // Forget visitors whose window has passed so memory stays bounded.
+    for (const [k, times] of hits) if (at - times[times.length - 1] >= windowMs) hits.delete(k);
     const recent = (hits.get(key) ?? []).filter((t) => at - t < windowMs);
     if (recent.length >= limit) {
       hits.set(key, recent);
@@ -101,4 +110,5 @@ export function createRateLimiter(limit: number, windowMs: number) {
     hits.set(key, recent);
     return true;
   };
+  return Object.assign(allow, { size: () => hits.size });
 }

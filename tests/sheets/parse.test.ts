@@ -31,6 +31,14 @@ describe("parseSiteData", () => {
     expect(warnings).toHaveLength(1);
   });
 
+  test("skips a duplicated schedule row and warns", () => {
+    const tabs = clone();
+    tabs.schedule.push([...tabs.schedule[1]]);
+    const { data, warnings } = parseSiteData(tabs);
+    expect(data.slots).toHaveLength(sampleData.slots.length);
+    expect(warnings).toEqual([expect.stringMatching(/duplicate/)]);
+  });
+
   test("skips a schedule row pointing at an unknown class type", () => {
     const tabs = clone();
     tabs.schedule.push(["mon", "20:00", "ghost", "maya"]);

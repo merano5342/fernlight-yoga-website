@@ -25,8 +25,8 @@ export class MemoryStore implements BookingStore {
     this.seed({ classId: r.classId, email: r.email, status: r.status, timestamp: r.timestamp });
   }
 
-  async setStatus(row: number, status: BookingStatus): Promise<void> {
-    const r = this.rows.find((x) => x.row === row);
+  async setStatus(record: BookingRecord, status: BookingStatus): Promise<void> {
+    const r = this.rows.find((x) => x.row === record.row);
     if (r) r.status = status;
   }
 }

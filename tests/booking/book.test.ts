@@ -108,6 +108,15 @@ describe("bookClass", () => {
     expect(rows.find((x) => x.email === "racer@x.com")!.status).toBe("booked");
   });
 
+  test("two tabs submitting the same email at once end with a single booking", async () => {
+    const store = new MemoryStore();
+    store.beforeAppend = () => store.seed({ classId, email: "priya@x.com", status: "booked", timestamp: "2026-11-25T19:30:00.000Z" });
+    const r = await bookClass(input, { store, data: sampleData, now });
+    expect(r).toEqual({ ok: false, reason: "duplicate" });
+    const mine = (await store.list(classId)).filter((x) => x.status === "booked");
+    expect(mine).toHaveLength(1);
+  });
+
   test("store failure is error", async () => {
     const store = new MemoryStore();
     store.list = async () => {
@@ -135,5 +144,13 @@ describe("createRateLimiter", () => {
     expect(limit("1.2.3.4", 1010)).toBe(false);
     expect(limit("5.6.7.8", 1010)).toBe(true);
     expect(limit("1.2.3.4", 61_001)).toBe(true);
+  });
+
+  test("forgets keys whose window has passed", () => {
+    const limit = createRateLimiter(5, 60_000);
+    limit("a", 0);
+    limit("b", 0);
+    limit("c", 70_000);
+    expect(limit.size()).toBe(1);
   });
 });

@@ -9,7 +9,7 @@ export function ClassList({
   onPick,
 }: {
   sessions: Session[];
-  spots: Record<string, number>;
+  spots: Record<string, number> | null;
   selectedId: string | null;
   alternate: boolean;
   onPick: (id: string) => void;
@@ -25,8 +25,8 @@ export function ClassList({
     <div className="list" data-testid="class-list">
       {sessions.map((s, i) => {
         const t = formatTime(s.time);
-        const left = spots[s.id] ?? 0;
-        const status = s.started ? "Started" : left === 0 ? "Full" : `${left} ${left === 1 ? "spot" : "spots"} left`;
+        const left = spots === null ? null : (spots[s.id] ?? 0);
+        const status = s.started ? "Started" : left === null ? "" : left === 0 ? "Full" : `${left} ${left === 1 ? "spot" : "spots"} left`;
         return (
           <button
             key={s.id}

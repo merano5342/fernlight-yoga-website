@@ -17,7 +17,8 @@ export type BookingAppProps = {
   sessions: Session[];
   classTypes: Record<string, ClassType>;
   teachers: Record<string, Teacher>;
-  spots: Record<string, number>;
+  /** null when live availability could not be read; the server still checks on submit. */
+  spots: Record<string, number> | null;
   today: string;
   initial: { classId?: string; type?: string; teacher?: string; day?: string };
   onBook: (input: BookingInput) => Promise<BookResult>;
@@ -26,7 +27,7 @@ export type BookingAppProps = {
 
 export function BookingApp({ sessions, classTypes, teachers, spots, today, initial, onBook, onFull }: BookingAppProps) {
   const dates = useMemo(() => Array.from({ length: BOOKING_DAYS }, (_, i) => addDays(today, i)), [today]);
-  const bookable = (s: Session) => !s.started && (spots[s.id] ?? 0) > 0;
+  const bookable = (s: Session) => !s.started && (spots === null || (spots[s.id] ?? 0) > 0);
 
   const linkedSession = initial.classId ? sessions.find((s) => s.id === initial.classId) : undefined;
   const linkOk = linkedSession !== undefined && bookable(linkedSession);
@@ -78,6 +79,11 @@ export function BookingApp({ sessions, classTypes, teachers, spots, today, initi
               onPick={setDay}
             />
             <h2 className="step eyebrow">Choose a class · {formatDateLong(dates[day])}</h2>
+            {spots === null ? (
+              <p className="filter" role="status">
+                Live availability is unavailable right now — we&apos;ll confirm your spot when you book.
+              </p>
+            ) : null}
             {filtered ? (
               <p className="filter">
                 {filterLabel} ·{" "}

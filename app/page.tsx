@@ -21,7 +21,7 @@ export default async function Home() {
   const intro = data.plans.find((p) => p.featured);
   const now = new Date();
   const today = denverToday(now);
-  const sessions = expandSessions(data, today, 7, now);
+  const sessions = expandSessions(data, today, 8, now); // one spare day for a stale cached page
   return (
     <div className="home">
       <script

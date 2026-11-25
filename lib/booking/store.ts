@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { hasSheetConfig } from "@/lib/sheets/client";
 import { countSpots, type BookingStore } from "./book";
 import { chooseStore } from "./choose-store";
@@ -16,8 +17,21 @@ export function getBookingStore(): BookingStore {
   return g.__fernlightMemoryStore;
 }
 
-/** Remaining spots for the given class ids (uncached; always fresh). */
+export const BOOKINGS_TAG = "bookings";
+
+/**
+ * Spot counts for display only: cached 10 s (and cleared after every booking) so busy pages don't
+ * exhaust the Sheets read quota. Booking decisions in bookClass always read the sheet directly.
+ */
+const cachedSheetList = unstable_cache(() => new SheetStore().list(), ["bookings-list"], {
+  revalidate: 10,
+  tags: [BOOKINGS_TAG],
+});
+
+/** Remaining spots for the given class ids. */
 export async function getSpots(ids: string[], capacity: number): Promise<Record<string, number>> {
-  const left = countSpots(await getBookingStore().list(), capacity);
+  const store = getBookingStore();
+  const records = store instanceof SheetStore ? await cachedSheetList() : await store.list();
+  const left = countSpots(records, capacity);
   return Object.fromEntries(ids.map((id) => [id, left[id] ?? capacity]));
 }

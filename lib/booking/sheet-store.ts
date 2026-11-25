@@ -28,7 +28,18 @@ export class SheetStore implements BookingStore {
     await appendRow(TAB, [r.timestamp, r.classId, r.date, r.time, r.className, r.teacher, r.name, r.email, r.status]);
   }
 
-  async setStatus(row: number, status: BookingStatus): Promise<void> {
+  async setStatus(record: BookingRecord, status: BookingStatus): Promise<void> {
+    const same = (r: string[] | undefined) =>
+      !!r && r[0] === record.timestamp && (r[1] ?? "").trim() === record.classId && r[7] === record.email;
+    // The studio may have sorted or edited the tab since we read it: check the row, otherwise find it again.
+    const [current] = await readRange(`'${TAB}'!A${record.row}:I${record.row}`);
+    let row = same(current) ? record.row : -1;
+    if (row < 0) {
+      const all = await readRange(`'${TAB}'!A2:I`);
+      const i = all.findIndex(same);
+      if (i < 0) return;
+      row = i + 2;
+    }
     await updateCell(TAB, `I${row}`, status);
   }
 }
