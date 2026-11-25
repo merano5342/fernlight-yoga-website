@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookingClient } from "@/components/book/BookingClient";
 
+import { getSpots } from "@/lib/booking/store";
 import { getSiteData } from "@/lib/data/get-site-data";
 import { BOOKING_DAYS, denverToday, expandSessions } from "@/lib/schedule/expand";
 
@@ -19,7 +20,10 @@ export default async function BookPage({ searchParams }: PageProps<"/book">) {
   const now = new Date();
   const today = denverToday(now);
   const sessions = expandSessions(data, today, BOOKING_DAYS, now);
-  const spots = Object.fromEntries(sessions.map((s) => [s.id, data.studio.capacity]));
+  const spots = await getSpots(
+    sessions.map((x) => x.id),
+    data.studio.capacity,
+  ).catch(() => Object.fromEntries(sessions.map((x) => [x.id, data.studio.capacity])));
   const s = data.studio;
   return (
     <div className="bookpage">

@@ -1,10 +1,28 @@
 "use client";
 
+import { useCallback, useState } from "react";
 import { BookingApp, type BookingAppProps } from "./BookingApp";
-import type { BookResult } from "@/lib/booking/schema";
+import { submitBooking } from "@/app/book/actions";
+import type { BookingInput, BookResult } from "@/lib/booking/schema";
 
-/** Client entry for /book. Booking is not wired to the server yet (Task 8). */
-export function BookingClient(props: Omit<BookingAppProps, "onBook">) {
-  const onBook = async (): Promise<BookResult> => ({ ok: false, reason: "error" });
-  return <BookingApp {...props} onBook={onBook} />;
+/** Client entry for /book: wires the server action and refreshes spot counts. */
+export function BookingClient(props: Omit<BookingAppProps, "onBook" | "onFull">) {
+  const [spots, setSpots] = useState(props.spots);
+
+  const refresh = useCallback(async () => {
+    try {
+      const res = await fetch("/api/spots", { cache: "no-store" });
+      if (res.ok) setSpots(await res.json());
+    } catch {
+      // keep the last known counts
+    }
+  }, []);
+
+  const onBook = async (input: BookingInput): Promise<BookResult> => {
+    const result = await submitBooking(input);
+    if (result.ok) void refresh();
+    return result;
+  };
+
+  return <BookingApp {...props} spots={spots} onBook={onBook} onFull={refresh} />;
 }

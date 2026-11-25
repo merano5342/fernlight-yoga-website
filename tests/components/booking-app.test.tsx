@@ -111,7 +111,7 @@ describe("BookingApp deep links", () => {
   });
 
   test("a ?class that already started shows the notice", () => {
-    setup({ initial: { classId: "gentle-2026-11-25-1200" } });
+    setup({ initial: { classId: "beginner-2026-11-25-1200" } });
     expect(screen.getByText("This class is no longer available. Please pick another time.")).toBeInTheDocument();
   });
 
