@@ -33,7 +33,8 @@ describe("bookingInputSchema", () => {
   });
 
   test("treats a missing honeypot as empty", () => {
-    const { company: _c, ...rest } = base;
+    const rest: Partial<typeof base> = { ...base };
+    delete rest.company;
     expect(bookingInputSchema.parse(rest).company).toBe("");
   });
 });

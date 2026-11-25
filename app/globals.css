@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "./styles/home.css";
-@import "./styles/book.css";
 
 /* Design tokens — design rf/fernlight-handoff.md §2 */
 :root {
@@ -93,6 +91,64 @@
   --radius-4xl: 0;
 }
 
+/* Breakpoints: the design is desktop-first, so pages use max-phone / max-tab / max-desk
+   (≤520px, ≤900px, ≤1024px). Animations shared by the pages. */
+@theme {
+  --breakpoint-phone: 32.5625rem;
+  --breakpoint-tab: 56.3125rem;
+  --breakpoint-desk: 64.0625rem;
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-rise: rise 1.1s var(--ease-soft) both;
+  --animate-settle: settle 1.8s var(--ease-soft) both;
+  /* A and B are the same motion under two names so a re-render restarts it */
+  --animate-rise-a: rise-a 0.6s var(--ease-soft) both;
+  --animate-rise-b: rise-b 0.6s var(--ease-soft) both;
+  --animate-lift-a: lift-a 0.55s var(--ease-soft) both;
+  --animate-lift-b: lift-b 0.55s var(--ease-soft) both;
+  --animate-drift-a: drift-a 9s ease-in-out infinite;
+  --animate-drift-b: drift-b 11s ease-in-out infinite;
+  --animate-drift-c: drift-a 13s ease-in-out infinite reverse;
+
+  /* class glyphs, played while the card is hovered */
+  --animate-orbit: spin 7s linear infinite;
+  --animate-orbit-slow: spin 10s linear infinite;
+  --animate-orbit-back: spin-back 8s linear infinite;
+  --animate-orbit-rays: spin 16s linear infinite;
+  --animate-pulse-core: pulse-scale 2.2s ease-in-out infinite;
+  --animate-pulse-sun: pulse-scale 2.4s ease-in-out infinite;
+  --animate-sway: sway 1.8s ease-in-out infinite alternate;
+  --animate-sway-back: sway-back 1.8s ease-in-out infinite alternate;
+  --animate-rock: rock 3.2s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes settle { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+  @keyframes rise-a { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes rise-b { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes lift-a { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes lift-b { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes drift-a { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes drift-b { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-8px, 8px); } }
+  @keyframes spin-back { to { transform: rotate(-360deg); } }
+  @keyframes pulse-scale { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+  @keyframes sway { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+  @keyframes sway-back { from { transform: translateX(4px); } to { transform: translateX(-4px); } }
+  @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(20deg); } }
+  @keyframes rock { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+}
+
+/* Scroll reveal: rises as the element enters the viewport, where scroll-driven animations exist.
+   A utility because animation-timeline must come after the animation shorthand. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -117,14 +173,6 @@
     outline: 2px solid var(--fern);
     outline-offset: 3px;
   }
-}
-
-.sr-only-focusable:not(:focus) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
 }
 
 @media (prefers-reduced-motion: reduce) {

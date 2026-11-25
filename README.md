@@ -6,6 +6,7 @@ Fernlight Yoga Studio 官網：一個虛擬的 before / after 作品集案例，
 - 設計文件：[docs/2026-11-25-fernlight-website-design.md](docs/2026-11-25-fernlight-website-design.md)
 - 實作計畫：[docs/superpowers/plans/2026-11-25-fernlight-website.md](docs/superpowers/plans/2026-11-25-fernlight-website.md)
 - Google Sheet 與部署設定：[docs/google-sheet-setup.md](docs/google-sheet-setup.md)
+- 開發規範（架構、Tailwind／shadcn、React／ESLint）：[CLAUDE.md](CLAUDE.md)
 
 ## 技術
 
@@ -32,9 +33,11 @@ pnpm build      # 正式版建置
 | 路徑 | 內容 |
 | --- | --- |
 | `app/` | 頁面（`/`、`/book`）、Server Action、`/api/spots`、SEO 檔案 |
-| `app/styles/` | 從設計稿搬來的樣式，分別限定在 `.home` 與 `.bookpage` 底下 |
+| `app/globals.css` | Tailwind 設定：設計 token、斷點、動畫（樣式全部用 Tailwind utility 寫在元件裡） |
+| `components/ui/` | shadcn/ui 元件（Button、Card…），外觀用 variant 切換 |
 | `components/home/` | 首頁 10 個區塊 |
 | `components/book/` | 預約頁元件 |
+| `hooks/` | 自訂 hooks |
 | `lib/schedule/` | 課表型別、課程 ID、依 Denver 時區展開課表 |
 | `lib/sheets/` | 讀寫 Google Sheet、解析工作表 |
 | `lib/booking/` | 預約檢查（名額、重複、同時搶位）與儲存 |
