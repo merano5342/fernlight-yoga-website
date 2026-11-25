@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a class</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:oklch(0.985 0.01 88);--paper-raised:oklch(0.995 0.006 88);--paper-sunk:oklch(0.962 0.016 86);--sand:oklch(0.935 0.028 82);--ink:oklch(0.27 0.03 150);--ink-soft:oklch(0.46 0.03 140);--fern:oklch(0.45 0.07 150);--forest:oklch(0.30 0.045 150);--forest-ink:oklch(0.95 0.02 85);--clay:oklch(0.72 0.09 60);--clay-ink:oklch(0.25 0.03 60);--sage:oklch(0.60 0.06 140);--wheat:oklch(0.80 0.05 85);--serif:"Fraunces","Noto Serif TC",Georgia,serif;--sans:"DM Sans","Noto Sans TC",system-ui,sans-serif}
+body{margin:0;background:linear-gradient(180deg,oklch(0.99 0.008 88) 0%,oklch(0.972 0.02 100) 100%);color:var(--ink);font-family:var(--sans)}
+*{box-sizing:border-box}
+button{font-family:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+.eyebrow{font:500 11px/16px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:16px}
+.logo{font:400 24px/1 var(--serif);color:var(--ink);text-decoration:none}
+.back{font:500 14px/1 var(--sans);color:var(--fern);text-decoration:none;transition:color .4s}
+.back:hover{color:var(--forest)}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-top:24px;padding-bottom:40px}
+.hero h1{font:400 44px/48px var(--serif);letter-spacing:-.01em;margin:12px 0 14px;max-width:14ch}
+.hero p{font:400 17px/28px var(--sans);color:var(--ink-soft);margin:0;max-width:44ch}
+.art{position:relative;flex:none;width:300px;height:180px}
+.art i{position:absolute;display:block}
+.art .a1{left:0;bottom:0;width:200px;height:120px;background:linear-gradient(135deg,oklch(0.78 0.05 140),oklch(0.9 0.04 100));animation:driftA 9s ease-in-out infinite}
+.art .a2{right:24px;top:0;width:100px;height:100px;background:linear-gradient(160deg,oklch(0.8 0.08 62),oklch(0.92 0.05 85));animation:driftB 11s ease-in-out infinite}
+.art .a3{right:0;bottom:0;width:76px;height:150px;background:linear-gradient(180deg,oklch(0.88 0.05 88),oklch(0.95 0.03 90));animation:driftA 13s ease-in-out infinite reverse}
+@keyframes driftA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes driftB{0%,100%{transform:translate(0,0)}50%{transform:translate(-8px,8px)}}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:start;padding-bottom:72px}
+.step{margin:0 0 14px}
+.weeks{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.wk{position:relative;padding:10px 16px;border:0;background:transparent;font:500 14px/1 var(--sans);color:var(--ink-soft);cursor:pointer;border-radius:0;transition:color .4s}
+.wk::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--paper-sunk),var(--sand));opacity:0;transition:opacity .5s}
+.wk:hover::before{opacity:.8}
+.wk[aria-pressed="true"]{color:var(--ink)}
+.wk[aria-pressed="true"]::before{opacity:1}
+.wk span{position:relative}
+.range{margin-left:auto;font:400 13px/16px var(--sans);color:var(--ink-soft)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:40px}
+.day{position:relative;display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:14px 12px 12px;border:0;background:var(--paper-sunk);cursor:pointer;text-align:left;border-radius:0;overflow:hidden;transition:color .5s}
+.day::before,.day::after{content:"";position:absolute;inset:0;transition:opacity .5s ease}
+.day::before{background:linear-gradient(160deg,var(--sand),oklch(0.9 0.04 100));opacity:0}
+.day::after{background:linear-gradient(160deg,oklch(0.42 0.06 150),oklch(0.34 0.05 160));opacity:0}
+.day:hover::before{opacity:1}
+.day[aria-pressed="true"]{color:var(--forest-ink)}
+.day[aria-pressed="true"]::after{opacity:1}
+.day>*{position:relative;z-index:1}
+.dw{font:500 11px/16px var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.dn{font:400 28px/1.1 var(--serif)}
+.dm{font:400 12px/16px var(--sans);opacity:.75}
+.dots{display:flex;gap:3px;margin-top:6px}
+.dot{display:block;width:6px;height:6px;background:currentColor;opacity:.4}
+.day:focus-visible,.row:focus-visible,.btn:focus-visible,.lnk:focus-visible,.wk:focus-visible,.fld input:focus-visible{outline:2px solid var(--fern);outline-offset:2px}
+.list{display:flex;flex-direction:column;gap:2px}
+.row{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr) 128px 92px 22px;gap:16px;align-items:center;width:100%;padding:16px 14px;border:0;background:transparent;text-align:left;cursor:pointer;border-radius:0;overflow:hidden}
+.row::before,.row::after{content:"";position:absolute;inset:0;transition:opacity .5s ease}
+.row::before{background:linear-gradient(90deg,var(--paper-sunk),var(--sand));opacity:0}
+.row::after{background:linear-gradient(90deg,oklch(0.9 0.05 135),oklch(0.94 0.04 95));opacity:0}
+.row:hover:not(:disabled)::before{opacity:1}
+.row[aria-pressed="true"]::after{opacity:1}
+.row>*{position:relative;z-index:1;min-width:0}
+.row:disabled{cursor:not-allowed;opacity:.5}
+.rowA{animation:riseA .55s cubic-bezier(.2,.7,.2,1) both}
+.rowB{animation:riseB .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes riseA{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes riseB{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.time{font:400 24px/1 var(--serif);white-space:nowrap}
+.time small{font:500 11px/1 var(--sans);letter-spacing:.1em;margin-left:3px;color:var(--ink-soft);text-transform:uppercase}
+.nm{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cname{font:400 19px/26px var(--serif)}
+.cwho{font:400 13px/18px var(--sans);color:var(--ink-soft)}
+.meta{font:400 13px/18px var(--sans);color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pips{display:flex;gap:3px;margin-top:5px}
+.pip{display:block;width:8px;height:8px;background:oklch(0.88 0.025 85)}
+.pip.on{background:var(--fern)}
+.spots{font:500 13px/18px var(--sans);white-space:nowrap}
+.tick{width:20px;height:20px;display:grid;place-items:center;background:transparent;color:transparent;transition:background .5s,color .5s}
+.row[aria-pressed="true"] .tick{background:var(--fern);color:var(--paper-raised)}
+.linked{background:linear-gradient(150deg,oklch(0.95 0.03 100),oklch(0.92 0.04 135));padding:32px;animation:riseA .6s cubic-bezier(.2,.7,.2,1) both}
+.linked h2{font:400 40px/44px var(--serif);letter-spacing:-.01em;margin:10px 0 6px}
+.linked .when{font:400 19px/28px var(--serif);color:var(--fern);margin:0 0 24px}
+.tch{display:flex;gap:16px;align-items:flex-start}
+.mono{flex:none;width:60px;height:60px;display:grid;place-items:center;font:400 28px/1 var(--serif)}
+.m-forest{background:linear-gradient(150deg,oklch(0.42 0.06 150),oklch(0.3 0.045 155));color:var(--forest-ink)}
+.m-clay{background:linear-gradient(150deg,oklch(0.8 0.08 62),oklch(0.72 0.09 55));color:var(--clay-ink)}
+.m-sage{background:linear-gradient(150deg,oklch(0.7 0.06 140),oklch(0.6 0.06 145));color:var(--ink)}
+.tch h3{font:400 21px/28px var(--serif);margin:0}
+.tch p{font:400 14px/22px var(--sans);color:var(--ink-soft);margin:4px 0 0;max-width:50ch}
+.lnk{background:none;border:0;padding:0;font:500 14px/1 var(--sans);color:var(--fern);cursor:pointer;border-radius:0;transition:color .4s}
+.lnk:hover{color:var(--forest)}
+.panel{position:sticky;top:24px;background:linear-gradient(170deg,oklch(0.93 0.04 90),oklch(0.965 0.025 95) 70%,oklch(0.985 0.01 88));padding:28px;animation:riseA .6s cubic-bezier(.2,.7,.2,1) both}
+.panel h3{font:400 28px/34px var(--serif);margin:10px 0 4px}
+.panel .sub{font:400 14px/22px var(--sans);margin:0 0 20px;color:var(--ink)}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font:500 11px/16px var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.fld input{width:100%;padding:13px 14px;border:0;border-radius:0;background:var(--paper-raised);font:400 15px/1.2 var(--sans);color:var(--ink);transition:background .4s}
+.fld input:hover{background:oklch(1 0 0)}
+.btn{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:6px;padding:15px 20px;border:0;background:linear-gradient(90deg,var(--fern),oklch(0.38 0.06 152));color:var(--paper-raised);font:500 14px/1 var(--sans);letter-spacing:.02em;cursor:pointer;border-radius:0;position:relative;overflow:hidden}
+.btn::before{content:"";position:absolute;inset:0;background:var(--forest);opacity:0;transition:opacity .5s}
+.btn:hover:not(:disabled)::before{opacity:1}
+.btn>*{position:relative}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.share{margin-top:24px}
+.share code{display:block;margin:8px 0 10px;font:400 12px/18px var(--sans);word-break:break-all;color:var(--ink)}
+.empty{font:400 14px/22px var(--sans);margin:0}
+.done h3{font-size:32px;line-height:38px}
+.foot{padding:24px 32px 40px;font:400 13px/20px var(--sans);color:var(--ink-soft)}
+@media (max-width:900px){
+.main{grid-template-columns:1fr;gap:32px}
+.panel{position:static}
+.art{display:none}
+.hero h1{font-size:36px;line-height:40px}
+.row{grid-template-columns:72px minmax(0,1fr) 22px}
+.row .c3,.row .c4{display:none}
+.days{grid-template-columns:repeat(7,minmax(56px,1fr));overflow-x:auto}
+.linked{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div>
+<header class="wrap nav">
+<a class="logo" href="#top">Fernlight.</a>
+<a class="back" href="#top">Back to the studio →</a>
+</header>
+
+<section class="wrap hero">
+<div>
+<span class="eyebrow">Book a class</span>
+<h1>Pick a day, then a class.</h1>
+<p>Twelve spots in every room. Choose a time that suits your week, leave your name and email, and we will hold your mat.</p>
+</div>
+<div class="art" aria-hidden="true"><i class="a1"></i><i class="a3"></i><i class="a2"></i></div>
+</section>
+
+<main class="wrap main">
+<div>
+<sc-if value="{{ linked }}" hint-placeholder-val="{{ false }}">
+<div class="linked">
+<span class="eyebrow">You are booking</span>
+<h2>{{ selName }}</h2>
+<p class="when">{{ selDate }} at {{ selTime }} {{ selAmpm }}</p>
+<div class="tch">
+<div class="mono {{ selTeacherCls }}" aria-hidden="true">{{ selTeacherIni }}</div>
+<div>
+<span class="eyebrow">Your teacher</span>
+<h3>{{ selTeacher }}</h3>
+<p>{{ selTeacherBio }}</p>
+</div>
+</div>
+<p class="meta" style="margin:24px 0 20px">{{ selMins }} minutes · {{ selLevel }} · Props and mats are free</p>
+<button class="lnk" onClick="{{ expand }}">Choose a different class →</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ picking }}" hint-placeholder-val="{{ true }}">
+<div>
+<h2 class="step eyebrow">Choose a day</h2>
+<div class="weeks" role="group" aria-label="Choose a week">
+<sc-for list="{{ weeks }}" as="w" hint-placeholder-count="2">
+<button class="wk" aria-pressed="{{ w.isSel }}" onClick="{{ w.pick }}"><span>{{ w.label }}</span></button>
+</sc-for>
+<span class="range">{{ rangeLabel }}</span>
+</div>
+<div class="days" role="group" aria-label="Choose a day">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<button class="day" aria-pressed="{{ d.isSel }}" onClick="{{ d.pick }}">
+<span class="dw">{{ d.dow }}</span>
+<span class="dn">{{ d.date }}</span>
+<span class="dm">{{ d.month }}</span>
+<span class="dots" aria-hidden="true"><sc-for list="{{ d.dots }}" as="dt"><i class="dot"></i></sc-for></span>
+</button>
+</sc-for>
+</div>
+
+<h2 class="step eyebrow">Choose a class · {{ dayLabel }}</h2>
+<div class="list">
+<sc-for list="{{ classes }}" as="c" hint-placeholder-count="4">
+<button class="row {{ rowClass }}" style="animation-delay: {{ c.delay }}" aria-pressed="{{ c.isSel }}" disabled="{{ c.full }}" onClick="{{ c.pick }}">
+<span class="time">{{ c.time }}<small>{{ c.ampm }}</small></span>
+<span><span class="nm cname">{{ c.name }}</span><span class="nm cwho">with {{ c.who }}</span></span>
+<span class="c3 meta">{{ c.mins }} min · {{ c.level }}<span class="pips" aria-hidden="true"><sc-for list="{{ c.pips }}" as="p"><i class="{{ p.cls }}"></i></sc-for></span></span>
+<span class="c4 spots">{{ c.spots }}</span>
+<span class="tick" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3.5"></path></svg></span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+
+<aside class="panel" aria-live="polite">
+<sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+<span class="eyebrow">Your class</span>
+<h3>Nothing chosen yet</h3>
+<p class="empty">Pick a class on the left. You will only need your name and email.</p>
+</sc-if>
+
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+<span class="eyebrow">Your class</span>
+<h3>{{ selName }}</h3>
+<p class="sub">{{ selDate }}, {{ selTime }} {{ selAmpm }} with {{ selTeacher }}</p>
+<label class="fld"><span>Name</span><input id="bk-name" type="text" autocomplete="name" value="{{ name }}" onInput="{{ setName }}"></label>
+<label class="fld"><span>Email</span><input id="bk-email" type="email" autocomplete="email" value="{{ email }}" onInput="{{ setEmail }}"></label>
+<button class="btn" disabled="{{ cantSubmit }}" onClick="{{ submit }}"><span>Reserve my spot</span><span>→</span></button>
+</sc-if>
+
+<sc-if value="{{ showDone }}" hint-placeholder-val="{{ false }}">
+<div class="done">
+<span class="eyebrow">Booked</span>
+<h3>See you on the mat, {{ firstName }}.</h3>
+<p class="sub">{{ selName }}, {{ selDate }} at {{ selTime }} {{ selAmpm }}. A confirmation is on its way to {{ email }}. Arrive ten minutes early.</p>
+<button class="lnk" onClick="{{ reset }}">Book another class →</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
+<div class="share">
+<span class="eyebrow">Link to this class</span>
+<code>{{ shareUrl }}</code>
+<button class="lnk" onClick="{{ copy }}">{{ copyLabel }}</button>
+</div>
+</sc-if>
+</aside>
+</main>
+
+<footer class="foot wrap">1234 Example Avenue, Denver, CO 80202 · (303) 555-0123 · Schedule is sample data until the studio's own file is connected.</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"deepLink":{"editor":"boolean","default":false,"section":"Preview"}}'>
+class Component extends DCLogic {
+  state = { day: 0, sel: null, expanded: false, name: '', email: '', done: false, copied: false };
+
+  renderVals() {
+    const s = this.state;
+    const TYPES = {
+      vinyasa: { n: 'Vinyasa Flow', m: 60, lvl: 3, l: 'Moderate' },
+      gentle: { n: 'Gentle Flow', m: 60, lvl: 2, l: 'Easy' },
+      beginner: { n: 'Beginner Basics', m: 60, lvl: 1, l: 'Gentle' },
+      yin: { n: 'Yin & Restore', m: 75, lvl: 1, l: 'Gentle' },
+      power: { n: 'Power Yoga', m: 60, lvl: 5, l: 'Challenging' }
+    };
+    const TEACH = {
+      maya: { n: 'Maya Fern', role: 'Vinyasa & Yin', ini: 'M', cls: 'm-forest', bio: 'Maya loves slow mornings and creative flows. Her classes feel like a deep breath after a busy week.' },
+      elena: { n: 'Elena Sol', role: 'Gentle & Beginners', ini: 'E', cls: 'm-clay', bio: 'Elena has a gift for making first classes feel easy. Expect patient cues, gentle humor and lots of options.' },
+      jonah: { n: 'Jonah Pine', role: 'Power & Restore', ini: 'J', cls: 'm-sage', bio: 'Jonah teaches strong, grounded classes inspired by Colorado trails, always ending with a long, sweet rest.' }
+    };
+    const WEEK = {
+      1: [['06:30', 'vinyasa', 'maya'], ['12:00', 'gentle', 'elena'], ['17:30', 'beginner', 'elena'], ['19:00', 'yin', 'jonah']],
+      2: [['06:30', 'power', 'jonah'], ['12:00', 'gentle', 'elena'], ['17:30', 'vinyasa', 'maya'], ['19:00', 'beginner', 'elena']],
+      3: [['06:30', 'vinyasa', 'maya'], ['12:00', 'beginner', 'elena'], ['17:30', 'power', 'jonah'], ['19:00', 'yin', 'jonah']],
+      4: [['06:30', 'gentle', 'elena'], ['12:00', 'vinyasa', 'maya'], ['17:30', 'beginner', 'elena'], ['19:00', 'yin', 'maya']],
+      5: [['06:30', 'vinyasa', 'maya'], ['12:00', 'gentle', 'elena'], ['17:30', 'power', 'jonah']],
+      6: [['08:30', 'vinyasa', 'maya'], ['10:00', 'beginner', 'elena'], ['16:00', 'yin', 'jonah']],
+      0: [['08:30', 'gentle', 'elena'], ['10:00', 'power', 'jonah'], ['17:00', 'yin', 'maya']]
+    };
+    const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const DOWF = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const MONF = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const pad = (n) => (n < 10 ? '0' + n : '' + n);
+    const fmt = (t) => { const h = parseInt(t.slice(0, 2), 10); return { time: ((h % 12) || 12) + ':' + t.slice(3), ampm: h < 12 ? 'am' : 'pm' }; };
+
+    const deep = this.props.deepLink === true;
+    const linked = deep && !s.expanded;
+    const selId = s.sel !== null ? s.sel : (deep ? '1-1' : null);
+    const dayIdx = linked && selId !== null ? parseInt(selId.split('-')[0], 10) : s.day;
+    const week = Math.floor(dayIdx / 7);
+
+    const build = (di) => {
+      const d = new Date(2026, 10, 25 + di);
+      const list = WEEK[d.getDay()].map((r, i) => {
+        const ty = TYPES[r[1]]; const te = TEACH[r[2]]; const f = fmt(r[0]);
+        const spots = (di * 3 + i * 5 + 2) % 10;
+        const iso = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        return { id: di + '-' + i, ty, te, f, spots, iso, key: r[1], t: r[0] };
+      });
+      return { d, list };
+    };
+
+    const days = [0, 1, 2, 3, 4, 5, 6].map((k) => {
+      const i = week * 7 + k;
+      const b = build(i);
+      return {
+        dow: DOW[b.d.getDay()], date: b.d.getDate(), month: MON[b.d.getMonth()],
+        isSel: i === dayIdx,
+        dots: b.list.map(() => ({})),
+        pick: () => this.setState({ day: i, done: false })
+      };
+    });
+    const first = build(week * 7).d, last = build(week * 7 + 6).d;
+    const rangeLabel = first.getDate() + ' ' + MON[first.getMonth()] + ' – ' + last.getDate() + ' ' + MON[last.getMonth()];
+    const weeks = [
+      { label: 'This week', isSel: week === 0, pick: () => this.setState({ day: dayIdx % 7 }) },
+      { label: 'Next week', isSel: week === 1, pick: () => this.setState({ day: 7 + (dayIdx % 7) }) }
+    ];
+
+    const cur = build(dayIdx);
+    const rowClass = dayIdx % 2 === 0 ? 'rowA' : 'rowB';
+    const classes = cur.list.map((c, i) => ({
+      time: c.f.time, ampm: c.f.ampm, name: c.ty.n, who: c.te.n, mins: c.ty.m, level: c.ty.l,
+      pips: [1, 2, 3, 4, 5].map((n) => ({ cls: n <= c.ty.lvl ? 'pip on' : 'pip' })),
+      spots: c.spots === 0 ? 'Full' : c.spots + ' spots left',
+      full: c.spots === 0, isSel: c.id === selId, delay: (i * 70) + 'ms',
+      pick: () => this.setState({ sel: c.id, done: false })
+    }));
+
+    let found = null;
+    if (selId !== null) { const di = parseInt(selId.split('-')[0], 10); const bb = build(di); found = bb.list.find((c) => c.id === selId); found.d = bb.d; }
+    const hasSel = found !== null;
+    const name = s.name.trim();
+    const emailOk = s.email.indexOf('@') > 0 && s.email.indexOf('.') > s.email.indexOf('@');
+    const url = hasSel ? 'fernlight.example/book?class=' + found.key + '-' + found.iso + '-' + found.t.replace(':', '') : '';
+
+    return {
+      linked, picking: !linked, days, weeks, rangeLabel, classes, rowClass,
+      dayLabel: DOWF[cur.d.getDay()] + ', ' + cur.d.getDate() + ' ' + MONF[cur.d.getMonth()],
+      hasSel,
+      showEmpty: !hasSel,
+      showForm: hasSel && !s.done,
+      showDone: hasSel && s.done,
+      selName: hasSel ? found.ty.n : '',
+      selDate: hasSel ? DOWF[found.d.getDay()] + ', ' + found.d.getDate() + ' ' + MONF[found.d.getMonth()] : '',
+      selTime: hasSel ? found.f.time : '', selAmpm: hasSel ? found.f.ampm : '',
+      selTeacher: hasSel ? found.te.n : '', selTeacherIni: hasSel ? found.te.ini : '', selTeacherCls: hasSel ? found.te.cls : '', selTeacherBio: hasSel ? found.te.bio : '',
+      selMins: hasSel ? found.ty.m : '', selLevel: hasSel ? found.ty.l : '',
+      shareUrl: url,
+      name: s.name, email: s.email,
+      firstName: name ? name.split(' ')[0] : 'friend',
+      cantSubmit: !(name && emailOk),
+      setName: (e) => this.setState({ name: e.target.value }),
+      setEmail: (e) => this.setState({ email: e.target.value }),
+      submit: () => this.setState({ done: true }),
+      reset: () => this.setState({ done: false, sel: null, expanded: true, name: '', email: '' }),
+      expand: () => this.setState({ expanded: true, sel: selId, day: dayIdx }),
+      copy: () => { try { navigator.clipboard.writeText('https://' + url); } catch (e) {} this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1800); },
+      copyLabel: s.copied ? 'Copied' : 'Copy link'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home: full page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:oklch(0.985 0.01 88);--paper-raised:oklch(0.995 0.006 88);--paper-sunk:oklch(0.962 0.016 86);--sand:oklch(0.935 0.028 82);--ink:oklch(0.27 0.03 150);--ink-soft:oklch(0.46 0.03 140);--fern:oklch(0.45 0.07 150);--forest:oklch(0.30 0.045 150);--forest-ink:oklch(0.95 0.02 85);--clay:oklch(0.72 0.09 60);--clay-ink:oklch(0.25 0.03 60);--brick:oklch(0.5 0.125 36);--brick-deep:oklch(0.4 0.105 32);--wheat:oklch(0.80 0.05 85);--serif:"Fraunces","Noto Serif TC",Georgia,serif;--sans:"DM Sans","Noto Sans TC",system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:oklch(0.985 0.01 88);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+*{box-sizing:border-box}
+button,summary{font-family:inherit;color:inherit}
+.stage{position:relative}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:1300px;z-index:0;pointer-events:none;background:linear-gradient(to bottom left,oklch(0.93 0.05 70) 0%,oklch(0.965 0.03 90) 40%,oklch(0.9 0.06 140) 100%);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+.stage>*{position:relative;z-index:1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+.eyebrow{font:500 11px/16px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:24px;gap:24px}
+.logo{font:400 22px/1 var(--serif);color:var(--ink);text-decoration:none}
+.menu{display:flex;gap:22px;align-items:center}
+.menu a.m{font:500 13px/1 var(--sans);color:var(--ink-soft);text-decoration:none;transition:color .5s}
+.menu a.m:hover{color:var(--fern)}
+.ph{position:relative;overflow:hidden;background:linear-gradient(150deg,oklch(0.88 0.05 130),oklch(0.93 0.04 90))}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.6s cubic-bezier(.2,.7,.2,1);animation:settle 1.8s cubic-bezier(.2,.7,.2,1) both}
+.ph:hover img{transform:scale(1.04)}
+@keyframes settle{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.btn{position:relative;display:inline-flex;gap:14px;align-items:center;padding:15px 22px;border:0;cursor:pointer;background:linear-gradient(90deg,var(--fern),oklch(0.38 0.06 152));color:var(--paper-raised);font:500 14px/1 var(--sans);text-decoration:none;overflow:hidden;border-radius:0}
+.btn::before{content:"";position:absolute;inset:0;background:var(--forest);opacity:0;transition:opacity .5s}
+.btn:hover::before{opacity:1}
+.btn span{position:relative}
+.btn.sm{padding:12px 16px;font-size:13px}
+.go{font:500 14px/1 var(--sans);color:var(--fern);text-decoration:none;transition:color .5s}
+.go:hover{color:var(--forest)}
+.btn:focus-visible,.go:focus-visible,.menu a:focus-visible,.tab:focus-visible,summary:focus-visible{outline:2px solid var(--fern);outline-offset:3px}
+
+.hero{position:relative;height:640px;margin-top:24px}
+.hero .ph{position:absolute;right:0;top:40px;width:640px;height:410px}
+.hero h1{position:absolute;left:0;top:96px;margin:0;z-index:3;font:300 108px/.94 var(--serif);letter-spacing:-.025em;color:var(--ink);animation:rise 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 em{display:block;font-style:normal;font-weight:400;margin-left:74px}
+.hero .by{position:absolute;left:4px;top:60px;z-index:3}
+.hero .intro{position:absolute;left:0;bottom:30px;width:340px;z-index:3;animation:rise 1.1s .5s cubic-bezier(.2,.7,.2,1) both}
+.hero .intro p{font:400 16px/26px var(--sans);color:var(--ink-soft);margin:0 0 20px}
+.cta{display:inline-flex;gap:28px;align-items:center}
+
+.sec{padding-top:110px}
+.big{font:300 60px/.98 var(--serif);letter-spacing:-.02em;margin:14px 0 0;color:var(--ink)}
+.big em{display:block;font-style:normal;font-weight:400;margin-left:56px}
+.sh{margin-bottom:48px}
+.lede{font:400 17px/28px var(--sans);color:var(--ink-soft);margin:0}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.about .sh{grid-column:1/8;margin:0}
+.about .lede{grid-column:8/13;padding-bottom:8px}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:56px}
+.val{position:relative;padding:26px 24px 28px;overflow:hidden}
+.val::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--sand),oklch(0.92 0.045 110));opacity:0;transition:opacity .7s}
+.val:hover::before{opacity:1}
+.val>*{position:relative}
+.val h3{font:400 22px/28px var(--serif);margin:0 0 8px}
+.val p{font:400 14px/22px var(--sans);color:var(--ink-soft);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:64px}
+.stat b{display:block;font:300 88px/1 var(--serif);color:var(--fern);letter-spacing:-.02em}
+.stat span{font:400 14px/20px var(--sans);color:var(--ink-soft)}
+
+/* studio rows */
+.er{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-bottom:110px;align-items:start}
+.er .ph{grid-column:1/8;grid-row:1/3;min-height:400px}
+.er h2{grid-column:5/13;grid-row:1;align-self:start;margin:-34px 0 0;position:relative;z-index:3;font:300 68px/.96 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.er h2 em{font-style:normal;font-weight:400;display:block;margin-left:60px}
+.er .tx{grid-column:8/13;grid-row:2;align-self:end;padding:0 0 0 28px;position:relative;z-index:2}
+.er .tx p{font:400 16px/26px var(--sans);color:var(--ink-soft);margin:12px 0 0}
+.er.flip .ph{grid-column:6/13}
+.er.flip h2{grid-column:1/9;text-align:right}
+.er.flip h2 em{margin-left:0;margin-right:60px}
+.er.flip .tx{grid-column:1/6;padding:0 28px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.step{position:relative;padding:22px 20px 24px;overflow:hidden}
+.step::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--sand),oklch(0.92 0.045 110));opacity:0;transition:opacity .7s}
+.step:hover::before{opacity:1}
+.step>*{position:relative}
+.step b{display:block;font:300 44px/1 var(--serif);color:var(--fern);margin-bottom:18px}
+.step h3{font:400 20px/26px var(--serif);margin:0 0 6px}
+.step p{font:400 14px/22px var(--sans);color:var(--ink-soft);margin:0}
+
+/* schedule */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.tab{position:relative;padding:11px 16px;border:0;background:var(--paper-sunk);font:500 14px/1 var(--sans);cursor:pointer;border-radius:0;overflow:hidden;transition:color .5s}
+.tab::before,.tab::after{content:"";position:absolute;inset:0;transition:opacity .5s}
+.tab::before{background:linear-gradient(90deg,var(--sand),oklch(0.9 0.04 100));opacity:0}
+.tab::after{background:linear-gradient(160deg,oklch(0.42 0.06 150),oklch(0.34 0.05 160));opacity:0}
+.tab:hover::before{opacity:1}
+.tab span{position:relative;z-index:1}
+.tab[aria-selected="true"]{color:var(--forest-ink)}
+.tab[aria-selected="true"]::after{opacity:1}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.slotA{animation:riseA .6s cubic-bezier(.2,.7,.2,1) both}
+.slotB{animation:riseB .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes riseA{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes riseB{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.slot{position:relative;padding:22px 20px 20px;background:var(--paper-sunk);overflow:hidden}
+.slot::before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,oklch(0.93 0.04 90),oklch(0.9 0.05 130));opacity:0;transition:opacity .6s}
+.slot:hover::before{opacity:1}
+.slot>*{position:relative}
+.slot .t{font:400 34px/1 var(--serif)}
+.slot .t small{font:500 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-left:6px}
+.slot h3{font:400 20px/26px var(--serif);margin:14px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot p{font:400 13px/20px var(--sans);color:var(--ink-soft);margin:0 0 16px}
+.note{font:400 13px/20px var(--sans);color:var(--ink-soft);margin:20px 0 0}
+
+/* classes */
+.prac{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pr{position:relative;padding:22px 18px 24px;overflow:hidden}
+.pr::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--sand),oklch(0.92 0.045 110));opacity:0;transition:opacity .7s}
+.pr:hover::before{opacity:1}
+.pr>*{position:relative}
+.pr b{display:block;font:300 44px/1 var(--serif);color:var(--fern);margin-bottom:22px}
+.pr h3{font:400 19px/24px var(--serif);margin:0 0 6px;white-space:nowrap}
+.pr p{font:400 13px/20px var(--sans);color:var(--ink-soft);margin:0 0 12px}
+.pr small{font:500 11px/16px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* teachers */
+.teachers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.blk{position:relative;height:230px;margin-bottom:20px;overflow:hidden}
+.blk b{position:absolute;left:20px;bottom:4px;font:300 150px/1 var(--serif);opacity:.9;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tc:hover .blk b{transform:translateY(-10px)}
+.b-forest{background:linear-gradient(150deg,oklch(0.42 0.06 150),oklch(0.3 0.045 158));color:var(--forest-ink)}
+.b-clay{background:linear-gradient(150deg,oklch(0.84 0.07 65),oklch(0.72 0.09 55));color:var(--clay-ink)}
+.b-sage{background:linear-gradient(150deg,oklch(0.74 0.06 140),oklch(0.6 0.06 148));color:var(--ink)}
+.tc h3{font:400 26px/32px var(--serif);margin:0}
+.tc .eyebrow{display:block;margin:6px 0 14px}
+.tc p{font:400 14px/22px var(--sans);color:var(--ink-soft);margin:0}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
+.price{position:relative;display:flex;flex-direction:column;padding:30px 24px 26px;background:linear-gradient(160deg,var(--paper-sunk),var(--sand));overflow:hidden}
+.price.hl{background:linear-gradient(160deg,oklch(0.4 0.06 150),oklch(0.28 0.045 160));color:var(--forest-ink)}
+.price .tag{min-height:16px;margin-bottom:14px;font:500 11px/16px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--wheat)}
+.price h3{font:400 22px/28px var(--serif);margin:0}
+.price .amt{font:300 60px/1 var(--serif);margin:16px 0 4px;letter-spacing:-.02em}
+.price .per{font:400 14px/20px var(--sans);color:var(--ink-soft);margin:0 0 20px}
+.price.hl .per{color:var(--forest-ink);opacity:.85}
+.price ul{list-style:none;margin:0 0 28px;padding:0;flex:1}
+.price li{font:400 14px/20px var(--sans);padding:6px 0}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.quote{margin:0;font:300 22px/32px var(--serif)}
+.quote cite{display:block;margin-top:16px;font:500 11px/16px var(--sans);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.faq .sh{grid-column:1/6;margin:0}
+.faq .acc{grid-column:6/13}
+details{position:relative}
+summary{position:relative;isolation:isolate;list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 18px;font:400 21px/28px var(--serif);overflow:hidden}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,var(--paper-sunk),var(--sand));opacity:0;transition:opacity .6s}
+summary:hover::before{opacity:1}
+summary>*{position:relative;z-index:1}
+summary::after{content:"+";position:relative;z-index:1;flex:none;font:300 28px/1 var(--sans);color:var(--fern);transition:transform .4s}
+details[open] summary::after{content:"\2212"}
+details[open]{background:linear-gradient(90deg,var(--paper-sunk),transparent)}
+details p{max-width:56ch;margin:0;padding:0 18px 22px;font:400 15px/25px var(--sans);color:var(--ink-soft)}
+
+/* contact */
+.contact{margin-top:120px;background:linear-gradient(180deg,oklch(0.97 0.022 90),oklch(0.95 0.035 88));color:var(--ink)}
+.contact .in{padding-top:96px;padding-bottom:40px}
+.cwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:center}
+.big.flat{font:300 60px/1 var(--serif);letter-spacing:-.02em;margin:14px 0 40px}
+.cinfo{display:flex;flex-direction:column;gap:22px;margin-bottom:40px}
+.cinfo p{font:400 16px/24px var(--sans);margin:6px 0 0;color:var(--ink)}
+.map{position:relative;height:400px;overflow:hidden;background:oklch(0.945 0.025 92)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.mcard{position:absolute;left:16px;top:16px;z-index:2;background:var(--paper-raised);padding:14px 18px 14px;max-width:230px}
+.mcard b{display:block;font:500 14px/20px var(--sans)}
+.mcard span{display:block;font:400 12px/18px var(--sans);color:var(--ink-soft);margin-bottom:10px}
+.contact .foot{font:400 13px/20px var(--sans);color:var(--ink-soft);margin-top:72px}
+
+/* schedule view toggle and week grid */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;min-height:42px}
+.bar .tabs{margin:0}
+.cap{font:400 14px/20px var(--sans);color:var(--ink-soft)}
+.vt{display:flex;gap:6px}
+.vb{position:relative;width:42px;height:42px;display:grid;place-items:center;border:0;background:var(--paper-sunk);color:var(--ink-soft);cursor:pointer;border-radius:0;overflow:hidden;transition:color .5s}
+.vb::before,.vb::after{content:"";position:absolute;inset:0;transition:opacity .5s}
+.vb::before{background:linear-gradient(90deg,var(--sand),oklch(0.9 0.04 100));opacity:0}
+.vb::after{background:linear-gradient(160deg,oklch(0.42 0.06 150),oklch(0.34 0.05 160));opacity:0}
+.vb:hover::before{opacity:1}
+.vb svg{position:relative;z-index:1}
+.vb[aria-pressed="true"]{color:var(--forest-ink)}
+.vb[aria-pressed="true"]::after{opacity:1}
+.vb:focus-visible{outline:2px solid var(--fern);outline-offset:3px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wc .dh{display:block;margin:0 0 10px 2px}
+.ms{position:relative;display:block;padding:12px 12px 12px;margin-bottom:6px;background:var(--paper-sunk);text-decoration:none;color:var(--ink);overflow:hidden;animation:riseA .6s cubic-bezier(.2,.7,.2,1) both}
+.ms::before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,oklch(0.93 0.04 90),oklch(0.9 0.05 130));opacity:0;transition:opacity .6s}
+.ms:hover::before{opacity:1}
+.ms>*{position:relative;display:block}
+.ms b{font:400 20px/1 var(--serif)}
+.ms b small{font:500 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-left:3px}
+.ms .n{font:400 13px/18px var(--sans);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms .w{font:400 12px/16px var(--sans);color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms:focus-visible{outline:2px solid var(--fern);outline-offset:2px}
+
+/* symbol marks on class cards */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:14px;height:72px;margin-bottom:14px}
+.hd b{margin:0!important;flex:none}
+.gl{flex:none;width:72px;height:72px;overflow:visible;color:var(--fern);opacity:.8;transition:opacity .6s}
+.pr:hover .gl{opacity:1}
+.gl .orb,.gl .core,.gl .w1,.gl .w2,.gl .moon,.gl .star,.gl .e1,.gl .e2,.gl .rays,.gl .sun{transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+@keyframes sway{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+@keyframes swayR{from{transform:translateX(4px)}to{transform:translateX(-4px)}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(20deg)}}
+@keyframes rock{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes drawTrail{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.l1 .trail{}
+.l1:hover .orb{animation:spin 7s linear infinite}
+.l1:hover .core{animation:pulse 2.2s ease-in-out infinite}
+.l2:hover .w1{animation:sway 1.8s ease-in-out infinite alternate}
+.l2:hover .w2{animation:swayR 1.8s ease-in-out infinite alternate}
+.l3:hover .moon{animation:rock 3.2s ease-in-out infinite alternate}
+.l3:hover .star{animation:twinkle 2.4s ease-in-out infinite}
+.l4:hover .e1{animation:spin 10s linear infinite}
+.l4:hover .e2{animation:spinR 8s linear infinite}
+.l5:hover .rays{animation:spin 16s linear infinite}
+.l5:hover .sun{animation:pulse 2.4s ease-in-out infinite}
+/* pricing: muted brick as second colour */
+.price{background:linear-gradient(160deg,oklch(0.968 0.016 62),oklch(0.935 0.03 50))}
+.price .amt{color:oklch(0.46 0.085 36)}
+.price .go{color:oklch(0.46 0.085 36)}
+.price .go:hover{color:oklch(0.36 0.07 33)}
+.price.hl{background:linear-gradient(160deg,oklch(0.53 0.085 38),oklch(0.42 0.07 34));color:var(--forest-ink)}
+.price.hl .amt{color:var(--forest-ink)}
+.price.hl .tag{color:var(--forest-ink);opacity:.9}
+.btn.lt{background:var(--paper-raised);color:oklch(0.38 0.07 33)}
+.btn.lt::before{background:oklch(0.93 0.03 55)}
+#pricing .eyebrow{color:oklch(0.46 0.085 36)}
+/* social proof band */
+.proof{margin-top:110px;background:linear-gradient(to bottom left,oklch(0.38 0.055 150),oklch(0.27 0.04 160));color:var(--forest-ink)}
+.proof .in{padding-top:80px;padding-bottom:92px}
+.proof .eyebrow{color:var(--wheat)}
+.proof .quotes{margin-top:44px}
+.proof .quote{color:var(--forest-ink)}
+.proof .quote cite{color:var(--wheat)}
+.rv{}
+@supports (animation-timeline:view()){
+.er .ph,.er h2,.er .tx,.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="stage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="rough" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"></feDisplacementMap></filter></defs></svg>
+<header class="wrap nav">
+<a class="logo" href="#top">Fernlight.</a>
+<nav class="menu" aria-label="Main"><a class="m" href="#about">About</a><a class="m" href="#studio">Studio</a><a class="m" href="#schedule">Schedule</a><a class="m" href="#classes">Classes</a><a class="m" href="#teachers">Teachers</a><a class="m" href="#pricing">Pricing</a><a class="m" href="#faq">FAQ</a><a class="m" href="#contact">Contact</a><a class="btn sm" href="Main.dc.html"><span>Book a class</span></a></nav>
+</header>
+
+<section class="wrap" id="top">
+<div class="hero">
+<span class="eyebrow by">Denver, Colorado · All levels welcome</span>
+<h1>Fernlight<em>Yoga Studio</em></h1>
+<div class="ph"><img src="{{ imgRoom }}" alt="Sunlit Fernlight studio with green mats, bolsters and blocks laid out"></div>
+<div class="intro">
+<p>A warm neighborhood studio with small group classes, caring teachers, and room to grow at your own pace.</p>
+<div class="cta"><a class="btn" href="Main.dc.html"><span>Book your trial class</span><span>→</span></a><a class="go" href="#schedule">View schedule</a></div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" id="about">
+<div class="about">
+<div class="sh rv"><span class="eyebrow">About the studio</span><h2 class="big">Yoga that meets you<em>where you are</em></h2></div>
+<p class="lede rv">Fernlight began as a simple idea: a calm, sunlit room where neighbors could slow down together. Our studio is small on purpose — every class holds just 12 people, so your teacher knows your name and your practice.</p>
+</div>
+<div class="vals rv">
+<div class="val"><h3>Grounded in breath</h3><p>Every class links movement to steady breathing.</p></div>
+<div class="val"><h3>Options, always</h3><p>Modifications for every body and every level.</p></div>
+<div class="val"><h3>Community first</h3><p>Tea after weekend classes, and no egos on the mat.</p></div>
+</div>
+<div class="stats rv">
+<div class="stat"><b>12</b><span>students max per class</span></div>
+<div class="stat"><b>25</b><span>classes every week</span></div>
+<div class="stat"><b>$39</b><span>two weeks unlimited</span></div>
+</div>
+</section>
+
+<section class="wrap sec" id="studio">
+<div class="sh rv"><span class="eyebrow">Inside the studio</span><h2 class="big">What a class<em>looks like</em></h2></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+<div class="er {{ r.cls }}">
+<div class="ph"><img src="{{ r.img }}" alt="{{ r.alt }}"></div>
+<h2>{{ r.t1 }}<em>{{ r.t2 }}</em></h2>
+<div class="tx"><span class="eyebrow">{{ r.eyebrow }}</span><p>{{ r.text }}</p></div>
+</div>
+</sc-for>
+<div class="steps rv">
+<div class="step"><b>01</b><h3>Arrive</h3><p>Come 10 minutes early, check in and grab props.</p></div>
+<div class="step"><b>02</b><h3>Settle</h3><p>Begin seated with breath and an intention.</p></div>
+<div class="step"><b>03</b><h3>Flow</h3><p>Move through poses with options for every level.</p></div>
+<div class="step"><b>04</b><h3>Rest</h3><p>Close with savasana, stillness and tea.</p></div>
+</div>
+</section>
+
+<section class="wrap sec" id="schedule">
+<div class="sh rv"><span class="eyebrow">Weekly schedule</span><h2 class="big">Find a class<em>that fits your week</em></h2></div>
+<div class="bar">
+<sc-if value="{{ isDay }}" hint-placeholder-val="{{ true }}">
+<div class="tabs" role="tablist">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<button class="tab" role="tab" aria-selected="{{ d.isSel }}" onClick="{{ d.pick }}"><span>{{ d.label }}</span></button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ isWeek }}" hint-placeholder-val="{{ false }}">
+<span class="cap">The whole week at a glance</span>
+</sc-if>
+<div class="vt" role="group" aria-label="Schedule view">
+<button class="vb" aria-label="Day view" aria-pressed="{{ isDay }}" onClick="{{ showDay }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14"></path><path d="M3 10h14"></path><path d="M3 15h9"></path></svg></button>
+<button class="vb" aria-label="Week view" aria-pressed="{{ isWeek }}" onClick="{{ showWeek }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="3" height="14"></rect><rect x="8.5" y="3" width="3" height="14"></rect><rect x="14" y="3" width="3" height="14"></rect></svg></button>
+</div>
+</div>
+<sc-if value="{{ isDay }}" hint-placeholder-val="{{ true }}">
+<div class="slots">
+<sc-for list="{{ slots }}" as="c" hint-placeholder-count="4">
+<div class="slot {{ slotClass }}" style="animation-delay: {{ c.delay }}">
+<div class="t">{{ c.time }}<small>{{ c.ampm }}</small></div>
+<h3>{{ c.name }}</h3>
+<p>with {{ c.who }} · {{ c.mins }} min</p>
+<a class="go" href="Main.dc.html">Book this class →</a>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ isWeek }}" hint-placeholder-val="{{ false }}">
+<div class="wk">
+<sc-for list="{{ weekCols }}" as="col" hint-placeholder-count="7">
+<div class="wc">
+<span class="eyebrow dh">{{ col.label }}</span>
+<sc-for list="{{ col.slots }}" as="m" hint-placeholder-count="4">
+<a class="ms" href="Main.dc.html" style="animation-delay: {{ m.delay }}"><b>{{ m.time }}<small>{{ m.ampm }}</small></b><span class="n">{{ m.name }}</span><span class="w">{{ m.who }} · {{ m.mins }} min</span></a>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<p class="note">All classes are 60 minutes except Yin &amp; Restore (75 minutes). Times shown are sample data.</p>
+</section>
+
+<section class="wrap sec" id="classes">
+<div class="sh rv"><span class="eyebrow">Class types</span><h2 class="big">Five ways<em>to practice</em></h2></div>
+<div class="prac rv">
+<div class="pr l1"><div class="hd"><b>01</b><svg class="gl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="8"></circle><g class="orb"><circle cx="32" cy="32" r="16" stroke-dasharray="74 26"></circle><circle cx="32" cy="16" r="1.8"></circle></g><circle class="core" cx="32" cy="32" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="56" cy="9" r="1.6"></circle><circle cx="7" cy="52" r="1.6"></circle></svg></div><h3>Beginner Basics</h3><p>Foundational poses, alignment and breath at a patient pace.</p><small>60 min · Gentle</small></div>
+<div class="pr l2"><div class="hd"><b>02</b><svg class="gl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path class="w1" d="M6 24 C 15 13 24 35 32 24 S 49 13 58 24"></path><path class="w2" d="M6 38 C 15 27 24 49 32 38 S 49 27 58 38"></path><circle cx="56" cy="10" r="1.6"></circle><circle cx="8" cy="52" r="1.6"></circle></svg></div><h3>Gentle Flow</h3><p>Slow, mindful movement to loosen up and settle the mind.</p><small>60 min · Easy</small></div>
+<div class="pr l3"><div class="hd"><b>03</b><svg class="gl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path class="moon" d="M44 6 C 26 8 16 26 22 42 C 28 55 42 58 54 50 C 40 50 31 40 32 28 C 33 20 38 12 44 6 Z"></path><path class="star" d="M21 20 L21 46 M8 33 L34 33"></path><circle cx="54" cy="14" r="1.6"></circle></svg></div><h3>Yin &amp; Restore</h3><p>Long-held floor poses and deep rest to release tension.</p><small>75 min · Gentle</small></div>
+<div class="pr l4"><div class="hd"><b>04</b><svg class="gl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><g class="e1"><ellipse cx="32" cy="32" rx="27" ry="9" transform="rotate(-38 32 32)"></ellipse><circle cx="59" cy="32" r="1.5" fill="currentColor" stroke="none" transform="rotate(-38 32 32)"></circle></g><g class="e2"><ellipse cx="32" cy="32" rx="21" ry="7" transform="rotate(34 32 32)"></ellipse><circle cx="11" cy="32" r="1.5" fill="currentColor" stroke="none" transform="rotate(34 32 32)"></circle></g><circle cx="32" cy="32" r="1.5" fill="currentColor" stroke="none"></circle></svg></div><h3>Vinyasa Flow</h3><p>Breath-linked sequences that build heat, strength and grace.</p><small>60 min · Moderate</small></div>
+<div class="pr l5"><div class="hd"><b>05</b><svg class="gl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><g class="rays"><path stroke-width="0.9" d="M36.0 32.0L59.0 32.0 M35.6 33.7L44.7 37.9 M34.7 35.0L46.7 48.3 M33.4 35.8L41.9 59.3 M31.7 36.0L30.5 48.9 M30.1 35.5L20.3 54.1 M28.9 34.6L22.0 40.4 M28.1 33.0L6.9 38.7 M28.0 31.7L12.1 30.3 M28.5 30.1L6.4 18.4 M29.5 28.8L22.8 20.2 M31.0 28.1L25.8 8.8 M32.7 28.1L36.9 4.4 M34.3 28.7L42.3 17.3 M35.5 30.0L51.9 20.5 M35.9 31.3L43.8 29.9"></path><circle cx="62.0" cy="32.0" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="42.9" cy="62.1" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="4.0" cy="39.5" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="3.7" cy="17.0" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="37.4" cy="1.5" r="1.3" fill="currentColor" stroke="none"></circle></g><circle class="sun" cx="32" cy="32" r="9"></circle></svg></div><h3>Power Yoga</h3><p>Strong, athletic practice for stamina, balance and focus.</p><small>60 min · Challenging</small></div>
+</div>
+</section>
+
+<section class="wrap sec" id="teachers">
+<div class="sh rv"><span class="eyebrow">Meet the teachers</span><h2 class="big">Guides<em>who care</em></h2></div>
+<div class="teachers rv">
+<sc-for list="{{ teachers }}" as="t" hint-placeholder-count="3">
+<div class="tc">
+<div class="blk {{ t.cls }}" aria-hidden="true"><b>{{ t.ini }}</b></div>
+<h3>{{ t.n }}</h3>
+<span class="eyebrow">{{ t.role }}</span>
+<p>{{ t.bio }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="wrap sec" id="pricing">
+<div class="sh rv"><span class="eyebrow">Pricing</span><h2 class="big">Simple,<em>honest pricing</em></h2></div>
+<div class="prices rv">
+<div class="price hl"><span class="tag">Best for new students</span><h3>Intro Offer</h3><div class="amt">$39</div><p class="per">Two weeks unlimited</p><ul><li>New students only</li><li>Any class, any day</li><li>Free mat rental</li></ul><a class="btn lt" href="Main.dc.html"><span>Choose</span><span>→</span></a></div>
+<div class="price"><span class="tag"></span><h3>Drop-in</h3><div class="amt">$22</div><p class="per">Single class</p><ul><li>Valid for 30 days</li><li>Any class</li></ul><a class="go" href="Main.dc.html">Choose →</a></div>
+<div class="price"><span class="tag"></span><h3>5-Class Pack</h3><div class="amt">$95</div><p class="per">$19 per class</p><ul><li>Valid for 3 months</li><li>Shareable with a friend</li></ul><a class="go" href="Main.dc.html">Choose →</a></div>
+<div class="price"><span class="tag"></span><h3>Monthly Unlimited</h3><div class="amt">$119</div><p class="per">Per month</p><ul><li>Unlimited classes</li><li>10% off workshops</li><li>Cancel anytime</li></ul><a class="go" href="Main.dc.html">Choose →</a></div>
+</div>
+</section>
+
+<section class="proof" id="proof">
+<div class="wrap in">
+<span class="eyebrow">Kind words</span>
+<div class="quotes">
+<blockquote class="quote">“I was nervous to start yoga, but Fernlight felt like home from day one. Small classes, real attention.”<cite>Priya S., Highlands</cite></blockquote>
+<blockquote class="quote">“Jonah's Power class is the best workout of my week, and the Sunday Yin is my reset.”<cite>Marcus T., Capitol Hill</cite></blockquote>
+<blockquote class="quote">“The intro offer let me try everything. Two weeks in, I signed up for monthly.”<cite>Hannah L., Baker</cite></blockquote>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" id="faq">
+<div class="faq">
+<div class="sh rv"><span class="eyebrow">FAQ</span><h2 class="big">Good<em>to know</em></h2></div>
+<div class="acc rv">
+<details open><summary><span>What should I bring?</span></summary><p>Comfortable clothes you can move in and a water bottle. Mats, blocks and straps are available at the studio. We have mat rentals for $2.</p></details>
+<details><summary><span>I'm a first-time visitor. What should I expect?</span></summary><p>Come 10 minutes early, check in and grab props. Your teacher will welcome you, offer options for every level, and close the class with rest and tea.</p></details>
+<details><summary><span>What is your cancellation policy?</span></summary><p>[YOUR CANCELLATION POLICY]</p></details>
+<details><summary><span>How big are classes?</span></summary><p>Every class holds up to 12 students, so your teacher knows your name and your practice.</p></details>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="wrap in">
+<div class="cwrap">
+<div>
+<span class="eyebrow">Visit us</span>
+<h2 class="big flat">Come say hello</h2>
+<div class="cinfo">
+<div><span class="eyebrow">Address</span><p>1234 Example Avenue<br>Denver, CO 80202</p></div>
+<div><span class="eyebrow">Phone</span><p>(303) 555-0123</p></div>
+<div><span class="eyebrow">Email</span><p>hello@fernlight.example</p></div>
+<div><span class="eyebrow">Front desk hours</span><p>Mon–Fri 6 AM–8 PM<br>Sat–Sun 7:30 AM–6 PM</p></div>
+</div>
+<a class="btn" href="Main.dc.html"><span>Book your trial class</span><span>→</span></a>
+</div>
+<div class="map">
+<svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="oklch(0.89 0.05 140)"><rect x="396" y="236" width="150" height="130"></rect><rect x="-10" y="150" width="86" height="92"></rect><rect x="226" y="10" width="64" height="52"></rect></g><g fill="none" stroke="oklch(0.995 0.006 88)" stroke-width="7" stroke-linecap="round"><path d="M30 -10 V 410"/><path d="M94 -10 V 410"/><path d="M158 -10 V 410"/><path d="M222 -10 V 410"/><path d="M286 -10 V 410"/><path d="M350 -10 V 410"/><path d="M414 -10 V 410"/><path d="M478 -10 V 410"/><path d="M542 -10 V 410"/><path d="M-10 40 H 600"/><path d="M-10 96 H 600"/><path d="M-10 152 H 600"/><path d="M-10 208 H 600"/><path d="M-10 264 H 600"/><path d="M-10 320 H 600"/><path d="M-10 376 H 600"/><path d="M-10 330 L 600 120" stroke-width="9"></path></g><path d="M-10 208 H 600" fill="none" stroke="oklch(0.88 0.03 85)" stroke-width="12"></path><text x="214" y="204" font-family="Fraunces, serif" font-size="22" fill="oklch(0.38 0.06 150)">Denver</text><text x="340" y="262" font-family="DM Sans, sans-serif" font-size="10" letter-spacing="2" fill="oklch(0.46 0.03 140)">E COLFAX AVE</text><text x="420" y="300" font-family="DM Sans, sans-serif" font-size="10" letter-spacing="2" fill="oklch(0.38 0.06 150)">CITY PARK</text><g transform="translate(300 150)"><path d="M0 0 C -14 -16 -16 -34 0 -38 C 16 -34 14 -16 0 0 Z" fill="oklch(0.38 0.055 150)"></path><circle cx="0" cy="-24" r="5" fill="oklch(0.985 0.01 88)"></circle></g></svg>
+<div class="mcard"><b>Fernlight Yoga Studio</b><span>1234 Example Avenue, Denver, CO</span><a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=1234+Example+Avenue+Denver+CO+80202">Open in Maps →</a></div>
+</div>
+</div>
+<p class="foot">© 2026 Fernlight Yoga Studio · Denver, Colorado</p>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":7400}}'>
+class Component extends DCLogic {
+  state = { day: 0, view: 'day' };
+  renderVals() {
+    const base = 'https://fernlight-yoga-denver.lovable.app/assets/';
+    const TYPES = { vinyasa: ['Vinyasa Flow', 60], gentle: ['Gentle Flow', 60], beginner: ['Beginner Basics', 60], yin: ['Yin & Restore', 75], power: ['Power Yoga', 60] };
+    const WHO = { maya: 'Maya', elena: 'Elena', jonah: 'Jonah' };
+    const WEEK = {
+      1: [['06:30', 'vinyasa', 'maya'], ['12:00', 'gentle', 'elena'], ['17:30', 'beginner', 'elena'], ['19:00', 'yin', 'jonah']],
+      2: [['06:30', 'power', 'jonah'], ['12:00', 'gentle', 'elena'], ['17:30', 'vinyasa', 'maya'], ['19:00', 'beginner', 'elena']],
+      3: [['06:30', 'vinyasa', 'maya'], ['12:00', 'beginner', 'elena'], ['17:30', 'power', 'jonah'], ['19:00', 'yin', 'jonah']],
+      4: [['06:30', 'gentle', 'elena'], ['12:00', 'vinyasa', 'maya'], ['17:30', 'beginner', 'elena'], ['19:00', 'yin', 'maya']],
+      5: [['06:30', 'vinyasa', 'maya'], ['12:00', 'gentle', 'elena'], ['17:30', 'power', 'jonah']],
+      6: [['08:30', 'vinyasa', 'maya'], ['10:00', 'beginner', 'elena'], ['16:00', 'yin', 'jonah']],
+      0: [['08:30', 'gentle', 'elena'], ['10:00', 'power', 'jonah'], ['17:00', 'yin', 'maya']]
+    };
+    const ORDER = [1, 2, 3, 4, 5, 6, 0];
+    const LABEL = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday', 0: 'Sunday' };
+    const cur = this.state.day;
+    const days = ORDER.map((w, i) => ({ label: LABEL[w], isSel: i === cur, pick: () => this.setState({ day: i }) }));
+    const slots = WEEK[ORDER[cur]].map((r, i) => {
+      const h = parseInt(r[0].slice(0, 2), 10);
+      return { time: ((h % 12) || 12) + ':' + r[0].slice(3), ampm: h < 12 ? 'am' : 'pm', name: TYPES[r[1]][0], mins: TYPES[r[1]][1], who: WHO[r[2]], delay: (i * 80) + 'ms' };
+    });
+    const SHORT = { 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri', 6: 'Sat', 0: 'Sun' };
+    const weekCols = ORDER.map((w, ci) => ({
+      label: SHORT[w],
+      slots: WEEK[w].map((r, i) => {
+        const h = parseInt(r[0].slice(0, 2), 10);
+        return { time: ((h % 12) || 12) + ':' + r[0].slice(3), ampm: h < 12 ? 'am' : 'pm', name: TYPES[r[1]][0], mins: TYPES[r[1]][1], who: WHO[r[2]], delay: (ci * 60 + i * 50) + 'ms' };
+      })
+    }));
+    const isDay = this.state.view === 'day';
+    return {
+      isDay, isWeek: !isDay, weekCols,
+      showDay: () => this.setState({ view: 'day' }),
+      showWeek: () => this.setState({ view: 'week' }),
+      imgRoom: base + 'studio-room-D0Ls_M14.jpg',
+      days, slots, slotClass: cur % 2 === 0 ? 'slotA' : 'slotB',
+      practices: [
+        { cls: 'l1', n: '01', name: 'Beginner Basics', text: 'Foundational poses, alignment and breath at a patient pace.', meta: '60 min · Gentle',
+          a: 'M2 40 C 28 20 48 56 76 36 S 128 18 158 34' },
+        { cls: 'l2', n: '02', name: 'Gentle Flow', text: 'Slow, mindful movement to loosen up and settle the mind.', meta: '60 min · Easy',
+          a: 'M2 32 C 22 4 44 60 70 32 S 116 4 142 32 S 152 40 158 36' },
+        { cls: 'l3', n: '03', name: 'Yin & Restore', text: 'Long-held floor poses and deep rest to release tension.', meta: '75 min · Gentle',
+          a: 'M2 52 C 30 4 110 4 158 48' },
+        { cls: 'l4', n: '04', name: 'Vinyasa Flow', text: 'Breath-linked sequences that build heat, strength and grace.', meta: '60 min · Moderate',
+          a: 'M2 54 C 48 54 52 10 80 32 S 118 54 158 10' },
+        { cls: 'l5', n: '05', name: 'Power Yoga', text: 'Strong, athletic practice for stamina, balance and focus.', meta: '60 min · Challenging',
+          a: 'M2 54 C 22 54 30 8 54 8 S 84 56 108 56 S 134 14 158 14' }
+      ],
+      teachers: [
+        { n: 'Maya Fern', role: 'Vinyasa & Yin', ini: 'M', cls: 'b-forest', bio: 'Maya loves slow mornings and creative flows. Her classes feel like a deep breath after a busy week.' },
+        { n: 'Elena Sol', role: 'Gentle & Beginners', ini: 'E', cls: 'b-clay', bio: 'Elena has a gift for making first classes feel easy. Expect patient cues, gentle humor and lots of options.' },
+        { n: 'Jonah Pine', role: 'Power & Restore', ini: 'J', cls: 'b-sage', bio: 'Jonah teaches strong, grounded classes inspired by Colorado trails, always ending with a long, sweet rest.' }
+      ],
+      rows: [
+        { cls: '', img: base + 'class-in-session-CersXamo.jpg', alt: 'A small group, a calm room', t1: 'A small group,', t2: 'a calm room', eyebrow: 'Small by design', text: 'Up to 12 students move together while your teacher walks the room offering cues and gentle adjustments.' },
+        { cls: 'flip', img: base + 'props-shelf-DStOeTjg.jpg', alt: 'Everything you need is here', t1: 'Everything you', t2: 'need is here', eyebrow: 'Props and mats', text: 'Cork blocks, cotton straps, bolsters, blankets and fresh mats are free to use in every class.' },
+        { cls: '', img: base + 'yin-setup-B9RMFp1Q.jpg', alt: 'Time to slow down', t1: 'Time to', t2: 'slow down', eyebrow: 'Evening Yin & Restore', text: 'Soft lighting and supportive props so you can fully let go.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
