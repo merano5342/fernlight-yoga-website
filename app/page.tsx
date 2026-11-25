@@ -1,6 +1,10 @@
 import { About } from "@/components/home/About";
 import { Hero } from "@/components/home/Hero";
 import { ClassCards } from "@/components/home/ClassCards";
+import { Contact } from "@/components/home/Contact";
+import { Faq } from "@/components/home/Faq";
+import { KindWords } from "@/components/home/KindWords";
+import { Pricing } from "@/components/home/Pricing";
 import { Schedule } from "@/components/home/Schedule";
 import { StudioRows } from "@/components/home/StudioRows";
 import { Teachers } from "@/components/home/Teachers";
@@ -27,6 +31,10 @@ export default async function Home() {
           <Schedule sessions={sessions} today={today} classTypes={data.classTypes} />
           <ClassCards classTypes={data.classTypes} />
           <Teachers teachers={data.teachers} />
+          <Pricing plans={data.plans} />
+          <KindWords />
+          <Faq capacity={data.studio.capacity} />
+          <Contact studio={data.studio} />
         </main>
       </div>
     </div>
