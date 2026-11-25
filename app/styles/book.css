@@ -113,3 +113,14 @@
 .bookpage .err{margin:14px 0 0;font:500 14px/22px var(--sans);color:var(--brick-text)}
 .bookpage .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .bookpage .fld label{display:block}
+@media (max-width:520px){
+.bookpage .wrap{padding:0 20px}
+.bookpage .foot{padding:24px 20px 40px}
+.bookpage .weeks{flex-wrap:wrap}
+.bookpage .range{margin-left:0;width:100%}
+.bookpage .panel{padding:22px}
+}
+@media (max-width:900px){
+.bookpage .main{grid-template-columns:minmax(0,1fr)}
+.bookpage .days{scrollbar-width:none}
+}
