@@ -216,3 +216,5 @@
 @media (prefers-reduced-motion:reduce){
 
 }
+/* mobile menu toggle (not in the desktop artboard) */
+.home .menu-toggle{display:none;position:relative;width:42px;height:42px;place-items:center;border:0;background:var(--paper-sunk);color:var(--ink);cursor:pointer;border-radius:0}
