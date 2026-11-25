@@ -22,6 +22,17 @@ export function dayKeyOf(date: string): DayKey {
   return DAY_KEYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
 }
 
+/** Whole days from a to b (yyyy-mm-dd strings). */
+export function daysBetween(a: string, b: string): number {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
+}
+
+/** The Monday on or before a yyyy-mm-dd date (weeks run Monday–Sunday). */
+export function mondayOf(date: string): string {
+  const offset = (DAY_KEYS.indexOf(dayKeyOf(date)) + 6) % 7;
+  return addDays(date, -offset);
+}
+
 /** Studio-local wall-clock time → absolute instant. */
 export function studioInstant(date: string, time: string): Date {
   return fromZonedTime(`${date}T${time}:00`, STUDIO_TZ);

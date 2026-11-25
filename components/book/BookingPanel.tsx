@@ -45,8 +45,10 @@ export function BookingPanel({ session, onBook, onFull, onReset }: Props) {
 
   if (!session) {
     return (
-      <aside className="panel" aria-live="polite">
-        <span className="eyebrow">Your class</span>
+      <aside className="panel" id="booking-panel" aria-live="polite">
+        <span className="eyebrow">
+          <b className="stepn">3</b> Your details
+        </span>
         <h3>Nothing chosen yet</h3>
         <p className="empty">Pick a class on the left. You will only need your name and email.</p>
       </aside>
@@ -75,7 +77,7 @@ export function BookingPanel({ session, onBook, onFull, onReset }: Props) {
   });
 
   return (
-    <aside className="panel" aria-live="polite">
+    <aside className="panel" id="booking-panel" aria-live="polite">
       {done ? (
         <div className="done">
           <span className="eyebrow">Booked</span>
@@ -90,7 +92,9 @@ export function BookingPanel({ session, onBook, onFull, onReset }: Props) {
         </div>
       ) : (
         <form onSubmit={submit} noValidate>
-          <span className="eyebrow">Your class</span>
+          <span className="eyebrow">
+            <b className="stepn">3</b> Your details
+          </span>
           <h3>{session.type.name}</h3>
           <p className="sub">
             {when} with {session.teacher.name}
