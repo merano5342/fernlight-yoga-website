@@ -43,17 +43,21 @@ describe("Contact", () => {
     expect(screen.getByRole("link", { name: /Open in Maps/ })).toHaveAttribute("href", sampleData.studio.mapLink);
   });
 
-  test("uses a Google Maps iframe when an embed url is set", () => {
+  test("uses the sheet's Google Maps embed url when set", () => {
     const studio = { ...sampleData.studio, mapEmbedUrl: "https://www.google.com/maps/embed?pb=x" };
     const { container } = render(<Contact studio={studio} />);
     const iframe = container.querySelector("iframe")!;
     expect(iframe).toHaveAttribute("src", studio.mapEmbedUrl);
     expect(iframe).toHaveAttribute("title", "Map to Fernlight Yoga Studio");
-    expect(within(container).queryByTestId("map-illustration")).toBeNull();
   });
 
-  test("falls back to the illustrated map without an embed url", () => {
-    render(<Contact studio={sampleData.studio} />);
-    expect(screen.getByTestId("map-illustration")).toBeInTheDocument();
+  test("always shows a real Google map, built from the address when no embed url is set", () => {
+    const { container } = render(<Contact studio={sampleData.studio} />);
+    const iframe = container.querySelector("iframe")!;
+    expect(iframe).toHaveAttribute(
+      "src",
+      "https://www.google.com/maps?q=1234%20Example%20Avenue%2C%20Denver%2C%20CO%2080202&output=embed",
+    );
+    expect(within(container).queryByTestId("map-illustration")).toBeNull();
   });
 });

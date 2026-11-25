@@ -1,11 +1,11 @@
 /** Copy that rarely changes, kept in code (design doc §12.4). Text is verbatim from design rf/Editorial.dc.html. */
 
-/** Drop photos into public/images/ with these names and set the path here to replace the gradient placeholders. */
+/** Photos in public/images/. Set one to undefined to fall back to the design's gradient placeholder. */
 export const photos: Record<"studioRoom" | "classInSession" | "propsShelf" | "yinSetup", string | undefined> = {
-  studioRoom: undefined, // "/images/studio-room.jpg"
-  classInSession: undefined, // "/images/class-in-session.jpg"
-  propsShelf: undefined, // "/images/props-shelf.jpg"
-  yinSetup: undefined, // "/images/yin-setup.jpg"
+  studioRoom: "/images/studio-room.jpg",
+  classInSession: "/images/class-in-session.jpg",
+  propsShelf: "/images/props-shelf.jpg",
+  yinSetup: "/images/yin-setup.jpg",
 };
 
 export const hero = {
