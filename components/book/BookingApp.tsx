@@ -15,8 +15,6 @@ import { addDays, BOOKING_DAYS, daysBetween, mondayOf } from "@/lib/schedule/exp
 import { formatDateLong } from "@/lib/schedule/format";
 import type { ClassType, Session, Teacher } from "@/lib/schedule/types";
 
-
-
 export type BookingAppProps = {
   sessions: Session[];
   classTypes: Record<string, ClassType>;
@@ -46,17 +44,19 @@ export function BookingApp({ sessions, classTypes, teachers, spots, today, initi
   const notice = initial.classId && !linkOk ? "This class is no longer available. Please pick another time." : null;
 
   const [filters, setFilters] = useState({ type: initial.type, teacher: initial.teacher });
+  const matches = (s: Session) => (!filters.type || s.type.id === filters.type) && (!filters.teacher || s.teacher.id === filters.teacher);
   const [expanded, setExpanded] = useState(!linkOk);
   const [selectedId, setSelectedId] = useState<string | null>(linkOk ? linkedSession!.id : null);
   const [selectedDate, setSelectedDate] = useState(() => {
     if (linkOk) return linkedSession!.date;
-    return initial.day && bookableDates.has(initial.day) ? initial.day : today;
+    if (initial.day && bookableDates.has(initial.day)) return initial.day;
+    // a ?type / ?teacher link opens on the first day that still has a matching class
+    if (initial.type || initial.teacher) return sessions.find((s) => matches(s) && !s.started)?.date ?? today;
+    return today;
   });
   const [week, setWeek] = useState(() => weekOf(selectedDate));
 
-  const visible = sessions.filter(
-    (s) => (!filters.type || s.type.id === filters.type) && (!filters.teacher || s.teacher.id === filters.teacher),
-  );
+  const visible = sessions.filter(matches);
   const selected = sessions.find((s) => s.id === selectedId) ?? null;
   const weekDates = datesOfWeek(week);
   const day = dates.indexOf(selectedDate);

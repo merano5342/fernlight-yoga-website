@@ -194,6 +194,26 @@ describe("BookingApp deep links", () => {
     expect(screen.queryByText(/undefined/)).toBeNull();
   });
 
+  test("a ?teacher link with no class today opens the first day that teacher teaches", () => {
+    // Thursday has no class with Jonah; the next one is Fri Nov 27
+    const thu = new Date("2026-11-26T19:30:00Z");
+    const thuSessions = expandSessions(sampleData, "2026-11-26", 14, thu);
+    setup({ sessions: thuSessions, today: "2026-11-26", initial: { teacher: "jonah" } });
+    expect(screen.getByText(/Friday, November 27/)).toBeInTheDocument();
+    for (const r of rows()) expect(r).toHaveTextContent("Jonah");
+  });
+
+  test("a ?type link skips today when today's only class of that type has started", () => {
+    // Beginner on Wed is at 12:00 and it is 12:30; the next one is Thu 17:30
+    setup({ initial: { type: "beginner" } });
+    expect(screen.getByText(/Thursday, November 26/)).toBeInTheDocument();
+  });
+
+  test("a ?day given with a filter is respected even when that day has no match", () => {
+    setup({ initial: { teacher: "jonah", day: "2026-11-26" } });
+    expect(screen.getByText(/Thursday, November 26/)).toBeInTheDocument();
+  });
+
   test("?day opens that date", () => {
     setup({ initial: { day: "2026-11-28" } });
     expect(dayButtons()[5]).toHaveAttribute("aria-pressed", "true");
