@@ -1,21 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { BookingClient } from "@/components/book/BookingClient";
 import { bookIntro, bookLead, bookLogo, bookNav, bookPage, bookTitle, bookWrap, eyebrow } from "@/components/site/styles";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
 import { getSpots } from "@/lib/booking/store";
 import { getSiteData } from "@/lib/data/get-site-data";
+import { bookMetadata } from "@/lib/seo/book-metadata";
 import { BOOKING_DAYS, denverToday, expandSessions } from "@/lib/schedule/expand";
 
-export const metadata: Metadata = {
-  title: "Book a class · Fernlight Yoga Studio",
-  description: "Pick a day, then a class at Fernlight Yoga Studio in Denver. Small groups — leave your name and email and we will hold your mat.",
-  alternates: { canonical: "/book" },
-};
-
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+export async function generateMetadata({ searchParams }: PageProps<"/book">, parent: ResolvingMetadata): Promise<Metadata> {
+  const [params, data, inherited] = await Promise.all([searchParams, getSiteData(), parent]);
+  return bookMetadata(data, { class: one(params.class), type: one(params.type), teacher: one(params.teacher) }, new Date(), inherited);
+}
 
 export default async function BookPage({ searchParams }: PageProps<"/book">) {
   const params = await searchParams;
