@@ -7,15 +7,27 @@
 
 ## 一、建立 Google Sheet
 
-1. 到 Google 雲端硬碟新增一個空白的 Google 試算表，命名為例如「Fernlight 網站資料」。
-2. 建立 7 個工作表（畫面最下方的分頁），名稱必須**完全一致**（全部小寫）：
-   `studio`、`class_types`、`teachers`、`schedule`、`exceptions`、`pricing`、`bookings`
-3. 每個工作表依序匯入專案裡 `sheet-template/` 資料夾中同名的 CSV：
-   點選該工作表 →「檔案」→「匯入」→「上傳」→ 選擇 CSV →「匯入位置」選 **「取代目前的工作表」** →「匯入資料」。
-4. 記下試算表網址中 `/d/` 和 `/edit` 之間的那串文字，這就是 **Sheet ID**。
-   例：`https://docs.google.com/spreadsheets/d/`**`1AbCdEf...xyz`**`/edit`
+三種做法擇一，**最簡單的是 A**：
 
-> 第一列是欄位名稱，請不要修改或刪除。
+**A. 匯入範本檔（推薦）**
+1. 下載專案裡的 `sheet-template/fernlight-sheet.xlsx`。
+2. 打開你的 Google 試算表 →「檔案」→「匯入」→「上傳」→ 選這個檔案。
+3.「匯入位置」選 **「取代試算表」** →「匯入資料」。7 個工作表會一次建好，已填入欄位名稱和示意資料。
+
+**B. 什麼都不做，讓網站自己建**
+只要把（甚至是空白的）試算表分享給服務帳戶（第三步），網站第一次讀取時會自動：
+- 建立缺少的工作表，填入欄位名稱與示意資料；
+- 空白的工作表填入欄位名稱與示意資料；
+- 第一列是資料而不是欄位名稱的工作表，在最上面**插入**一列欄位名稱（不會覆蓋你的資料）。
+做了哪些修補，會記錄在 Vercel 的 Logs（搜尋 `[google-sheet]`）。
+
+**C. 手動逐一匯入 CSV**
+建立 7 個工作表 `studio`、`class_types`、`teachers`、`schedule`、`exceptions`、`pricing`、`bookings`，每個分別匯入 `sheet-template/` 裡同名的 CSV（匯入位置選「取代目前的工作表」）。
+
+試算表網址中 `/d/` 和 `/edit` 之間的那串文字就是 **Sheet ID**。
+例：`https://docs.google.com/spreadsheets/d/`**`1AbCdEf...xyz`**`/edit`
+
+> 第一列是欄位名稱，請不要修改。
 
 ---
 
@@ -26,6 +38,7 @@
 1. 打開 [Google Cloud Console](https://console.cloud.google.com/)，用你的 Google 帳號登入。
 2. 上方專案選單 →「新增專案」，名稱例如 `fernlight-website` → 建立。
 3. 左側選單「API 和服務」→「程式庫」→ 搜尋 **Google Sheets API** → 點進去按「啟用」。
+   **一定要在服務帳戶所屬的同一個專案啟用**。漏掉這步，Vercel Logs 會出現「Google Sheets API has not been used in project … or it is disabled」。
 4. 左側選單「API 和服務」→「憑證」→「建立憑證」→「服務帳戶」。
    名稱填 `fernlight-sheet`，其他保持預設，一路按「完成」。
 5. 在憑證頁面點剛建立的服務帳戶 →「金鑰」分頁 →「新增金鑰」→「建立新的金鑰」→ 選 **JSON** → 建立。
@@ -55,7 +68,7 @@ GOOGLE_SHEET_ID=1AbCdEf...xyz
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-`GOOGLE_PRIVATE_KEY` 直接複製 JSON 檔裡 `private_key` 的值（包含 `\n`），前後加上雙引號。
+`GOOGLE_PRIVATE_KEY` 直接複製 JSON 檔裡 `private_key` 的值（包含 `\n`）。前後有沒有雙引號都可以，網站會自動處理。
 
 重新執行 `pnpm dev`，首頁課表就會改讀你的 Sheet。
 
