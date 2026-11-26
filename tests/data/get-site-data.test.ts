@@ -18,10 +18,34 @@ describe("loadSiteData", () => {
     expect(data.studio.capacity).toBe(10);
   });
 
+  test("repairs the sheet structure before reading it", async () => {
+    const order: string[] = [];
+    await loadSiteData({
+      configured: true,
+      ensure: async () => void order.push("ensure"),
+      readTabs: async () => (order.push("read"), siteDataToTabs(sampleData)),
+    });
+    expect(order).toEqual(["ensure", "read"]);
+  });
+
   test("propagates sheet errors instead of silently using samples", async () => {
     await expect(
       loadSiteData({ configured: true, readTabs: async () => { throw new Error("network down"); } }),
     ).rejects.toThrow("network down");
+  });
+
+  test("during the deploy build, a sheet error falls back to sample data so the deploy still succeeds", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const data = await loadSiteData({
+      configured: true,
+      building: true,
+      readTabs: async () => {
+        throw new Error("Google Sheets API has not been used in project 123");
+      },
+    });
+    expect(data).toEqual(sampleData);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("Google Sheets API has not been used"));
+    warn.mockRestore();
   });
 
   test("logs parse warnings", async () => {
